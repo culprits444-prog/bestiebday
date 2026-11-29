@@ -1,0 +1,3448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Feliz aniversário, Mari! ✨</title>
+
+  <!-- Google Fonts: Elegant Serif, Clean Rounded Sans, and Flowing Script -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Dancing+Script:wght@600;700&family=Nunito:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    /* ==========================================================================
+       DESIGN TOKENS & PALETTE (CSS VARIABLES)
+       Soft lavender, dusty pink, cream, warm gold, and subtle Brazilian warmth.
+       These values are also synchronized with CONFIG.colors on page load.
+       ========================================================================== */
+    :root {
+      --bg-cream: #fdf9f5;
+      --bg-lavender: #efe8f8;
+      --bg-dusty-pink: #f8e6ec;
+
+      --surface-card: rgba(255, 252, 249, 0.88);
+      --surface-card-strong: #fffcf9;
+      --surface-tint: rgba(239, 232, 248, 0.45);
+
+      --lavender-soft: #cbbbe8;
+      --lavender-mid: #9d86c7;
+      --lavender-deep: #624e85;
+
+      --dusty-pink: #dfa3b5;
+      --dusty-pink-deep: #9c576d;
+
+      --gold-warm: #c59849;
+      --gold-bright: #e3be68;
+      --gold-light: #f6e8c8;
+
+      /* Subtle Brazilian warmth: soft sage-emerald & golden ipê yellow */
+      --brazil-green: #6e9b7b;
+      --brazil-green-soft: rgba(110, 155, 123, 0.16);
+      --brazil-yellow: #e5be53;
+      --brazil-yellow-soft: rgba(229, 190, 83, 0.2);
+
+      --text-main: #3a3044;
+      --text-muted: #6c5f79;
+      --border-soft: rgba(197, 152, 73, 0.26);
+
+      --shadow-soft: 0 18px 45px -16px rgba(98, 78, 133, 0.18);
+      --shadow-glow: 0 0 28px rgba(227, 190, 104, 0.35);
+
+      --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+      --font-sans: 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-script: 'Dancing Script', cursive;
+
+      --radius-xl: 28px;
+      --radius-lg: 20px;
+      --radius-pill: 999px;
+    }
+
+    /* ==========================================================================
+       BASE & ATMOSPHERE
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--font-sans);
+      color: var(--text-main);
+      background:
+        radial-gradient(circle at 12% 14%, var(--bg-lavender) 0%, transparent 48%),
+        radial-gradient(circle at 88% 20%, var(--bg-dusty-pink) 0%, transparent 50%),
+        radial-gradient(circle at 50% 85%, var(--brazil-yellow-soft) 0%, transparent 55%),
+        linear-gradient(165deg, var(--bg-cream) 0%, #f9f2f6 52%, #f3eefb 100%);
+      background-attachment: fixed;
+      line-height: 1.7;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Ambient floating sparkles & petals canvas behind everything */
+    #ambient-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Celebration overlay canvas for confetti & gentle balloons */
+    #celebration-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 60;
+    }
+
+    /* ==========================================================================
+       FLOATING TOP BAR (LANGUAGE TOGGLE & MUSIC TOGGLE)
+       ========================================================================== */
+    .top-bar {
+      position: fixed;
+      top: 14px;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 16px;
+      pointer-events: none;
+    }
+
+    .top-pill-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 252, 249, 0.84);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-pill);
+      padding: 5px 8px;
+      box-shadow: 0 8px 24px -8px rgba(98, 78, 133, 0.16);
+      pointer-events: auto;
+    }
+
+    .pill-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      padding: 7px 12px;
+      min-height: 36px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: background-color 0.25s ease, color 0.25s ease, transform 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pill-btn:hover {
+      color: var(--lavender-deep);
+      background: rgba(203, 187, 232, 0.22);
+    }
+
+    .pill-btn.active {
+      background: linear-gradient(135deg, var(--lavender-deep), #7d64a6);
+      color: #fffcf9;
+      box-shadow: 0 4px 12px rgba(98, 78, 133, 0.25);
+    }
+
+    .music-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--dusty-pink);
+      transition: background-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .pill-btn.music-on .music-dot {
+      background: var(--brazil-green);
+      box-shadow: 0 0 8px var(--brazil-green);
+    }
+
+    /* ==========================================================================
+       SCENE 1: OPENING COVER SCREEN
+       ========================================================================== */
+    .scene-opening {
+      position: relative;
+      z-index: 2;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 76px 20px 40px;
+      transition: opacity 0.85s ease, transform 0.85s ease;
+    }
+
+    .scene-opening.is-opened {
+      min-height: auto;
+      padding-top: 84px;
+      padding-bottom: 12px;
+    }
+
+    .opening-card {
+      position: relative;
+      width: 100%;
+      max-width: 540px;
+      background: var(--surface-card);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-xl);
+      padding: 46px 28px 42px;
+      text-align: center;
+      box-shadow: var(--shadow-soft), var(--shadow-glow);
+      overflow: hidden;
+      transition: transform 0.6s ease, box-shadow 0.6s ease;
+    }
+
+    /* Subtle corner botanical & golden filigree */
+    .opening-card::before,
+    .opening-card::after {
+      content: "";
+      position: absolute;
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      pointer-events: none;
+      opacity: 0.55;
+    }
+
+    .opening-card::before {
+      top: -45px;
+      left: -45px;
+      background: radial-gradient(circle, var(--brazil-green-soft), transparent 70%);
+    }
+
+    .opening-card::after {
+      bottom: -45px;
+      right: -45px;
+      background: radial-gradient(circle, var(--brazil-yellow-soft), transparent 70%);
+    }
+
+    .date-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(
+        135deg,
+        rgba(110, 155, 123, 0.14),
+        rgba(229, 190, 83, 0.18)
+      );
+      border: 1px solid rgba(197, 152, 73, 0.3);
+      color: var(--lavender-deep);
+      font-size: 0.84rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      margin-bottom: 22px;
+    }
+
+    .date-status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--brazil-green), var(--brazil-yellow));
+    }
+
+    .opening-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.85rem, 5.5vw, 2.55rem);
+      font-weight: 600;
+      font-style: italic;
+      line-height: 1.28;
+      color: var(--text-main);
+      margin: 0 0 14px;
+    }
+
+    .opening-sub {
+      font-size: 0.96rem;
+      color: var(--text-muted);
+      margin: 0 auto 30px;
+      max-width: 360px;
+    }
+
+    .btn-primary {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      background: linear-gradient(135deg, #8b72b5 0%, #c8879d 55%, #d6a656 100%);
+      background-size: 160% 160%;
+      color: #fffcf9;
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      padding: 15px 34px;
+      min-height: 52px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      box-shadow: 0 12px 28px -8px rgba(156, 87, 109, 0.45);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, background-position 0.5s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      background-position: 100% 50%;
+      box-shadow: 0 16px 32px -8px rgba(156, 87, 109, 0.55);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0);
+    }
+
+    .btn-secondary {
+      appearance: none;
+      border: 1px solid var(--border-soft);
+      background: var(--surface-card-strong);
+      color: var(--lavender-deep);
+      font-family: var(--font-sans);
+      font-size: 0.94rem;
+      font-weight: 700;
+      padding: 13px 24px;
+      min-height: 48px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      box-shadow: 0 6px 18px -6px rgba(98, 78, 133, 0.14);
+      transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-secondary:hover {
+      transform: translateY(-1px);
+      border-color: var(--gold-warm);
+      background: #fff9f2;
+    }
+
+    /* ==========================================================================
+       MAIN CARD STORY CONTAINER (SCENES 2, 3, 4, 5)
+       ========================================================================== */
+    .story-container {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 12px 10px 88px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .story-container.is-hidden {
+      display: none;
+    }
+
+    .card-section {
+      background: var(--surface-card);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-xl);
+      padding: 28px 16px;
+      box-shadow: var(--shadow-soft);
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    #scene-game {
+      padding: 26px 12px;
+    }
+
+    .card-section.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (min-width: 640px) {
+      .story-container {
+        padding: 12px 18px 88px;
+        gap: 34px;
+      }
+      .card-section,
+      #scene-game {
+        padding: 46px 44px;
+      }
+      .opening-card {
+        padding: 56px 46px 50px;
+      }
+    }
+
+    /* Decorative botanical & golden divider */
+    .ornament-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin: 14px auto 22px;
+      color: var(--gold-warm);
+    }
+
+    .ornament-line {
+      height: 1px;
+      width: 56px;
+      background: linear-gradient(90deg, transparent, var(--gold-warm), transparent);
+    }
+
+    .section-eyebrow {
+      text-align: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--dusty-pink-deep);
+      margin: 0 0 6px;
+    }
+
+    /* ==========================================================================
+       SCENE 2: BIRTHDAY GREETING
+       ========================================================================== */
+    .greeting-header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .greeting-date {
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold-warm);
+      margin: 0 0 6px;
+    }
+
+    .greeting-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2.3rem, 7vw, 3.35rem);
+      font-weight: 600;
+      line-height: 1.15;
+      color: var(--text-main);
+      margin: 0;
+    }
+
+    .greeting-title .name-script {
+      font-family: var(--font-script);
+      font-size: 1.18em;
+      font-weight: 700;
+      color: var(--dusty-pink-deep);
+      display: inline-block;
+      padding: 0 4px;
+    }
+
+    .letter-paper {
+      background: linear-gradient(180deg, rgba(255, 253, 250, 0.95), rgba(251, 245, 249, 0.9));
+      border: 1px solid rgba(203, 187, 232, 0.45);
+      border-radius: var(--radius-lg);
+      padding: 26px 22px;
+      position: relative;
+    }
+
+    @media (min-width: 640px) {
+      .letter-paper {
+        padding: 34px 36px;
+      }
+    }
+
+    .letter-paper p {
+      margin: 0 0 16px;
+      font-size: 1.02rem;
+      color: var(--text-main);
+    }
+
+    .letter-paper p:last-child {
+      margin-bottom: 0;
+    }
+
+    .placeholder-tag {
+      display: inline-block;
+      background: linear-gradient(135deg, rgba(203, 187, 232, 0.28), rgba(229, 190, 83, 0.22));
+      border-bottom: 1.5px dashed var(--gold-warm);
+      border-radius: 6px;
+      padding: 0 6px;
+      font-weight: 600;
+      color: var(--lavender-deep);
+    }
+
+    /* ==========================================================================
+       SCENE 3: MINI-GAME — "RUN, LUMI, RUN!"
+       ========================================================================== */
+    .game-header {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .game-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.85rem, 5vw, 2.4rem);
+      font-weight: 600;
+      margin: 0 0 6px;
+      color: var(--text-main);
+    }
+
+    .game-subtitle {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    .game-hud {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding: 10px 16px;
+      background: var(--surface-tint);
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(203, 187, 232, 0.4);
+    }
+
+    .hud-scores {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .hud-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--lavender-deep);
+    }
+
+    .hud-value {
+      font-variant-numeric: tabular-nums;
+      color: var(--text-main);
+      font-size: 1.02rem;
+    }
+
+    .hud-next-milestone {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--dusty-pink-deep);
+      background: rgba(255, 252, 249, 0.8);
+      padding: 4px 12px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(223, 163, 181, 0.4);
+    }
+
+    .canvas-wrapper {
+      position: relative;
+      width: 100%;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1.5px solid rgba(197, 152, 73, 0.35);
+      box-shadow: inset 0 2px 12px rgba(98, 78, 133, 0.08);
+      background: #fdf6f9;
+      touch-action: manipulation;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    #lumi-canvas {
+      display: block;
+      width: 100%;
+      height: 245px;
+      cursor: pointer;
+    }
+
+    @media (min-width: 640px) {
+      #lumi-canvas {
+        height: 285px;
+      }
+    }
+
+    /* Overlay states inside the game viewport */
+    .game-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 16px;
+      text-align: center;
+      background: rgba(253, 249, 245, 0.84);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      overflow-y: auto;
+      transition: opacity 0.3s ease;
+    }
+
+    .game-overlay.is-hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .game-overlay-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.28rem, 4.6vw, 1.68rem);
+      font-weight: 600;
+      line-height: 1.2;
+      color: var(--text-main);
+      margin: 0 0 5px;
+    }
+
+    .game-overlay-desc {
+      font-size: clamp(0.82rem, 3.2vw, 0.92rem);
+      line-height: 1.45;
+      color: var(--text-muted);
+      margin: 0 0 12px;
+      max-width: 360px;
+    }
+
+    .overlay-btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .overlay-btn-row .btn-primary,
+    .overlay-btn-row .btn-secondary {
+      padding: 10px 18px;
+      min-height: 40px;
+      font-size: 0.86rem;
+    }
+
+    @media (min-width: 640px) {
+      .game-overlay {
+        padding: 20px;
+      }
+      .game-overlay-desc {
+        margin-bottom: 16px;
+      }
+      .overlay-btn-row {
+        gap: 10px;
+      }
+      .overlay-btn-row .btn-primary,
+      .overlay-btn-row .btn-secondary {
+        padding: 12px 24px;
+        min-height: 44px;
+        font-size: 0.92rem;
+      }
+    }
+
+    .overlay-btn-row .is-hidden {
+      display: none;
+    }
+
+    .game-controls-hint {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 12px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    /* Unlocked Milestone Notes Shelf */
+    .milestones-shelf {
+      margin-top: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .milestone-toast {
+      background: linear-gradient(135deg, rgba(255, 252, 249, 0.96), rgba(248, 230, 236, 0.78));
+      border: 1px solid rgba(197, 152, 73, 0.42);
+      border-radius: var(--radius-lg);
+      padding: 16px 20px;
+      box-shadow: 0 10px 25px -10px rgba(156, 87, 109, 0.25);
+      animation: softPop 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .milestone-toast-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .milestone-badge {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold-warm);
+    }
+
+    .milestone-toast-body {
+      margin: 0;
+      font-size: 0.95rem;
+      color: var(--text-main);
+    }
+
+    /* Special Final Milestone Letter Card */
+    .final-surprise-card {
+      margin-top: 18px;
+      background: linear-gradient(180deg, #fffdf9 0%, #fbf3f7 100%);
+      border: 1.5px solid var(--gold-warm);
+      border-radius: var(--radius-xl);
+      padding: 28px 22px;
+      box-shadow: 0 18px 42px -12px rgba(197, 152, 73, 0.32);
+      animation: softPop 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @media (min-width: 640px) {
+      .final-surprise-card {
+        padding: 36px 34px;
+      }
+    }
+
+    .final-surprise-header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .final-surprise-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.6rem, 4.5vw, 2.15rem);
+      font-weight: 600;
+      color: var(--dusty-pink-deep);
+      margin: 4px 0 0;
+    }
+
+    .final-surprise-letter p {
+      margin: 0 0 16px;
+      font-size: 0.99rem;
+      line-height: 1.78;
+      color: var(--text-main);
+    }
+
+    .final-surprise-letter p:last-child {
+      margin-bottom: 0;
+    }
+
+    .final-surprise-actions {
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(197, 152, 73, 0.25);
+      text-align: center;
+    }
+
+    @keyframes softPop {
+      from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* ==========================================================================
+       SCENE 4: BIRTHDAY WISHES (INTERACTIVE CANDLE)
+       ========================================================================== */
+    .wish-section {
+      text-align: center;
+    }
+
+    .wish-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.85rem, 5vw, 2.45rem);
+      font-weight: 600;
+      margin: 0 0 8px;
+    }
+
+    .wish-prompt {
+      font-size: 1.04rem;
+      color: var(--text-muted);
+      margin: 0 auto 24px;
+      max-width: 420px;
+    }
+
+    .candle-stage {
+      position: relative;
+      width: 200px;
+      height: 220px;
+      margin: 0 auto 16px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      cursor: pointer;
+      border-radius: 50%;
+      transition: transform 0.3s ease;
+    }
+
+    .candle-stage:hover {
+      transform: scale(1.03);
+    }
+
+    /* Ambient warm aura behind candle flame */
+    .flame-halo {
+      position: absolute;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 118px;
+      height: 118px;
+      border-radius: 50%;
+      background: radial-gradient(
+        circle,
+        rgba(255, 224, 140, 0.65) 0%,
+        rgba(223, 163, 181, 0.22) 48%,
+        transparent 72%
+      );
+      transition: opacity 0.6s ease, transform 0.6s ease;
+      pointer-events: none;
+    }
+
+    .candle-stage.is-blown .flame-halo {
+      opacity: 0;
+      transform: translateX(-50%) scale(0.4);
+    }
+
+    .candle-flame-group {
+      transform-origin: 100px 76px;
+      animation: flameDance 2.4s ease-in-out infinite;
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+
+    .candle-stage.is-blown .candle-flame-group {
+      opacity: 0;
+      transform: scale(0.2) translateY(-10px);
+      animation: none;
+    }
+
+    .smoke-wisp {
+      opacity: 0;
+      stroke: var(--lavender-mid);
+      stroke-width: 2;
+      fill: none;
+      stroke-linecap: round;
+    }
+
+    .candle-stage.is-blown .smoke-wisp {
+      animation: smokeRise 2.2s ease-out forwards;
+    }
+
+    @keyframes flameDance {
+      0%, 100% {
+        transform: rotate(-2deg) scaleY(1);
+      }
+      50% {
+        transform: rotate(2.5deg) scaleY(1.06);
+      }
+    }
+
+    @keyframes smokeRise {
+      0% {
+        opacity: 0.75;
+        transform: translateY(0);
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(-28px);
+      }
+    }
+
+    .candle-hint {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--gold-warm);
+      margin: 0;
+      min-height: 24px;
+    }
+
+    .wish-granted-box {
+      margin-top: 18px;
+      padding: 18px 22px;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(135deg, rgba(203, 187, 232, 0.22), rgba(246, 232, 200, 0.38));
+      border: 1px solid rgba(197, 152, 73, 0.35);
+      display: none;
+      animation: softPop 0.5s ease;
+    }
+
+    .wish-granted-box.is-shown {
+      display: block;
+    }
+
+    .relight-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--lavender-deep);
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-decoration: underline;
+      cursor: pointer;
+      margin-top: 8px;
+      padding: 6px 10px;
+    }
+
+    /* ==========================================================================
+       SCENE 5: CLOSING, SIGNATURE EASTER EGG & DOWNLOADABLE CARD
+       ========================================================================== */
+    .closing-section {
+      text-align: center;
+    }
+
+    .closing-note {
+      font-family: var(--font-serif);
+      font-size: 1.32rem;
+      font-style: italic;
+      color: var(--text-muted);
+      margin: 0 0 12px;
+    }
+
+    .signature-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      font-family: var(--font-script);
+      font-size: clamp(2.4rem, 7vw, 3.1rem);
+      font-weight: 700;
+      color: var(--dusty-pink-deep);
+      cursor: pointer;
+      padding: 6px 18px;
+      border-radius: var(--radius-lg);
+      transition: transform 0.25s ease, text-shadow 0.25s ease;
+      display: inline-block;
+    }
+
+    .signature-btn:hover {
+      transform: scale(1.04);
+      text-shadow: 0 4px 18px rgba(223, 163, 181, 0.45);
+    }
+
+    .easter-egg-ps {
+      max-width: 440px;
+      margin: 10px auto 0;
+      padding: 14px 18px;
+      border-radius: var(--radius-lg);
+      background: rgba(255, 252, 249, 0.92);
+      border: 1px dashed var(--gold-warm);
+      font-size: 0.92rem;
+      color: var(--lavender-deep);
+      display: none;
+      animation: softPop 0.45s ease;
+    }
+
+    .easter-egg-ps.is-revealed {
+      display: block;
+    }
+
+    .closing-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 30px;
+    }
+
+    .download-feedback {
+      margin-top: 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--brazil-green);
+      min-height: 22px;
+    }
+
+    /* ==========================================================================
+       ACCESSIBILITY & REDUCED MOTION
+       ========================================================================== */
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      .card-section,
+      .scene-opening,
+      .btn-primary,
+      .btn-secondary,
+      .candle-flame-group {
+        transition: none !important;
+        animation: none !important;
+      }
+      .card-section {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Background drifting sparkles & petals -->
+  <canvas id="ambient-canvas" aria-hidden="true"></canvas>
+  <!-- Foreground celebration confetti & balloons -->
+  <canvas id="celebration-canvas" aria-hidden="true"></canvas>
+
+  <!-- Floating Top Controls: Language (EN/PT) & Soft Music Toggle -->
+  <header class="top-bar">
+    <div class="top-pill-group" role="group" aria-label="Language switch">
+      <button type="button" class="pill-btn active" id="btn-lang-en" data-lang="en">EN</button>
+      <button type="button" class="pill-btn" id="btn-lang-pt" data-lang="pt">PT</button>
+    </div>
+
+    <div class="top-pill-group">
+      <button type="button" class="pill-btn" id="btn-music-toggle" aria-pressed="false">
+        <span class="music-dot" aria-hidden="true"></span>
+        <span id="label-music">Music: Off</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       SCENE 1: OPENING COVER SCREEN
+       ======================================================================== -->
+  <section class="scene-opening" id="scene-opening" aria-label="Opening card">
+    <div class="opening-card">
+      <div class="date-status-pill" id="date-status-pill">
+        <span class="date-status-dot" aria-hidden="true"></span>
+        <span id="date-status-text">29 November</span>
+      </div>
+
+      <h1 class="opening-title" id="opening-title">
+        Hii Bestie, here's a little stuff for your special day
+      </h1>
+      <p class="opening-sub" id="opening-subtitle">
+        a small digital keepsake from miles away.
+      </p>
+
+      <button type="button" class="btn-primary" id="btn-open-gift">
+        <span id="btn-open-gift-text">Open your gift</span>
+        <span aria-hidden="true">✦</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       MAIN DIGITAL CARD JOURNEY (REVEALED AFTER OPENING)
+       ======================================================================== -->
+  <main class="story-container is-hidden" id="story-container">
+    <!-- SCENE 2: BIRTHDAY GREETING -->
+    <article class="card-section" id="scene-greeting">
+      <div class="greeting-header">
+        <p class="greeting-date" id="greeting-date">29 November</p>
+        <h2 class="greeting-title" id="greeting-title">
+          Feliz aniversário, <span class="name-script">Mari!</span>
+        </h2>
+
+        <div class="ornament-divider" aria-hidden="true">
+          <span class="ornament-line"></span>
+          <span>✦</span>
+          <span class="ornament-line"></span>
+        </div>
+      </div>
+
+      <div class="letter-paper" id="greeting-letter-body">
+        <!-- Populated cleanly from CONFIG -->
+      </div>
+    </article>
+
+    <!-- SCENE 3: MINI GAME — "RUN, LUMI, RUN!" -->
+    <section class="card-section" id="scene-game" aria-labelledby="game-heading">
+      <div class="game-header">
+        <p class="section-eyebrow" id="game-eyebrow">Little Arcade Surprise</p>
+        <h2 class="game-title" id="game-heading">Run, Lumi, Run!</h2>
+        <p class="game-subtitle" id="game-subtitle">
+          Help Lumi hop over obstacles and collect treats to unlock little notes for you.
+        </p>
+      </div>
+
+      <!-- Scoreboard & Next Milestone Indicator -->
+      <div class="game-hud">
+        <div class="hud-scores">
+          <span class="hud-badge">
+            <span id="hud-score-label">Score:</span>
+            <span class="hud-value" id="hud-score">0</span>
+          </span>
+          <span class="hud-badge">
+            <span id="hud-best-label">Best:</span>
+            <span class="hud-value" id="hud-best">0</span>
+          </span>
+        </div>
+        <div class="hud-next-milestone" id="hud-milestone-hint">
+          Next note: 50 pts
+        </div>
+      </div>
+
+      <!-- HTML5 Game Canvas -->
+      <div class="canvas-wrapper" id="canvas-wrapper">
+        <canvas id="lumi-canvas" width="640" height="280"></canvas>
+
+        <!-- Start / Pause / Game Over Overlay -->
+        <div class="game-overlay" id="game-overlay">
+          <h3 class="game-overlay-title" id="game-overlay-title">Ready to run?</h3>
+          <p class="game-overlay-desc" id="game-overlay-desc">
+            Tap the screen or press Space / Up arrow to jump.
+          </p>
+          <div class="overlay-btn-row">
+            <button type="button" class="btn-primary" id="btn-game-action">
+              Start Running
+            </button>
+            <button type="button" class="btn-secondary is-hidden" id="btn-game-read-letter">
+              Read Birthday Letter ↓
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tasteful Visual Legend -->
+      <div class="game-controls-hint" id="game-controls-hint">
+        <span class="legend-item">🧋 +15</span>
+        <span class="legend-item">🧸 +20</span>
+        <span class="legend-item">🦋 +25</span>
+        <span class="legend-item" id="game-tap-hint">Tap / Space to jump</span>
+      </div>
+
+      <!-- Unlocked Milestone Messages Container -->
+      <div class="milestones-shelf" id="milestones-shelf" aria-live="polite"></div>
+
+      <!-- Final Milestone Surprise Letter Container -->
+      <div id="final-surprise-container" aria-live="polite"></div>
+    </section>
+
+    <!-- SCENE 4: BIRTHDAY WISHES (CANDLE) -->
+    <section class="card-section wish-section" id="scene-wish" aria-labelledby="wish-heading">
+      <p class="section-eyebrow" id="wish-eyebrow">A Quiet Moment</p>
+      <h2 class="wish-title" id="wish-heading">Make a wish</h2>
+      <p class="wish-prompt" id="wish-prompt">
+        Make a wish. I made one for you too.
+      </p>
+
+      <!-- Interactive Candle SVG -->
+      <div
+        class="candle-stage"
+        id="candle-stage"
+        role="button"
+        tabindex="0"
+        aria-label="Tap to blow out the birthday candle"
+      >
+        <div class="flame-halo" aria-hidden="true"></div>
+        <svg width="200" height="220" viewBox="0 0 200 220" aria-hidden="true">
+          <!-- Soft smoke wisps shown after blowing out -->
+          <path class="smoke-wisp" d="M100 72 Q93 58 102 45 T98 22" />
+          <path class="smoke-wisp" d="M104 70 Q112 56 103 42" style="animation-delay: 0.25s" />
+
+          <!-- Candle Flame -->
+          <g class="candle-flame-group">
+            <path
+              d="M100 32 C112 50, 114 66, 100 76 C86 66, 88 50, 100 32 Z"
+              fill="#f5b841"
+            />
+            <path
+              d="M100 44 C106 55, 107 65, 100 72 C93 65, 94 55, 100 44 Z"
+              fill="#fff7d6"
+            />
+          </g>
+
+          <!-- Wick -->
+          <rect x="98.5" y="75" width="3" height="10" rx="1.5" fill="#4f4359" />
+
+          <!-- Elegant Pastel Taper Candle Body -->
+          <defs>
+            <linearGradient id="candleGrad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#f7e6ec" />
+              <stop offset="50%" stop-color="#fffcf9" />
+              <stop offset="100%" stop-color="#e5daf5" />
+            </linearGradient>
+            <linearGradient id="plateGrad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#e6cfa0" />
+              <stop offset="50%" stop-color="#f6e8c8" />
+              <stop offset="100%" stop-color="#c99d4e" />
+            </linearGradient>
+          </defs>
+
+          <rect x="84" y="84" width="32" height="96" rx="10" fill="url(#candleGrad)" stroke="#d9c6e8" stroke-width="1.2" />
+          <!-- Delicate gold ribbon band around candle -->
+          <rect x="84" y="122" width="32" height="7" fill="#dfba69" opacity="0.75" />
+          <!-- Small decorative mini-cake / porcelain saucer base -->
+          <ellipse cx="100" cy="184" rx="54" ry="11" fill="url(#plateGrad)" />
+          <ellipse cx="100" cy="182" rx="46" ry="7" fill="#fffcf9" opacity="0.75" />
+        </svg>
+      </div>
+
+      <p class="candle-hint" id="candle-hint">Tap the candle to blow it out ✨</p>
+
+      <div class="wish-granted-box" id="wish-granted-box">
+        <p id="wish-granted-text" style="margin: 0; font-weight: 600;"></p>
+        <button type="button" class="relight-btn" id="btn-relight">Relight candle</button>
+      </div>
+    </section>
+
+    <!-- SCENE 5: CLOSING, SIGNATURE & DOWNLOAD -->
+    <footer class="card-section closing-section" id="scene-closing">
+      <p class="closing-note" id="closing-note">
+        Sending warmth across the miles, always.
+      </p>
+
+      <button
+        type="button"
+        class="signature-btn"
+        id="btn-signature"
+        aria-expanded="false"
+        title="Tap signature"
+      >
+        Um beijo, tata.
+      </button>
+
+      <!-- Hidden Easter Egg revealed when tapping signature -->
+      <div class="easter-egg-ps" id="easter-egg-ps"></div>
+
+      <div class="closing-actions">
+        <button type="button" class="btn-primary" id="btn-download-card">
+          <span aria-hidden="true">↓</span>
+          <span id="btn-download-text">Download Birthday Wish</span>
+        </button>
+
+        <button type="button" class="btn-secondary" id="btn-replay-game">
+          <span id="btn-replay-text">Replay the game</span>
+        </button>
+
+        <button type="button" class="btn-secondary" id="btn-read-again">
+          <span id="btn-read-again-text">Read again</span>
+        </button>
+      </div>
+
+      <p class="download-feedback" id="download-feedback" role="status"></p>
+    </footer>
+  </main>
+
+  <script>
+    /* ==========================================================================
+       CONFIG OBJECT — EDIT EVERYTHING HERE!
+       All names, dates, messages (EN & PT), mascot image, milestones, colors,
+       and background audio URL live inside this single CONFIG object.
+       ========================================================================== */
+    const CONFIG = {
+      // 1. Names & Birthday Date
+      recipientName: "Mari",
+      senderName: "tata",
+      birthdayMonth: 11, // 11 = November
+      birthdayDay: 29,   // 29th
+
+      // Preview mode for the date banner on Scene 1:
+      // "auto"   -> checks today's real date automatically
+      // "before" -> forces "Almost your day!" preview
+      // "on"     -> forces "Today is your day!" preview
+      previewDateMode: "auto",
+
+      // 2. Theme Colors (synced automatically to CSS variables)
+      colors: {
+        bgCream: "#fdf9f5",
+        bgLavender: "#efe8f8",
+        bgDustyPink: "#f8e6ec",
+        lavenderDeep: "#624e85",
+        dustyPinkDeep: "#9c576d",
+        goldWarm: "#c59849",
+        brazilGreen: "#6e9b7b",
+        brazilYellow: "#e5be53",
+        textMain: "#3a3044"
+      },
+
+      // 3. Optional Soft Background Music URL (e.g., "https://.../soft-piano.mp3")
+      // Leave empty "" to use the built-in gentle music-box chime when toggled ON.
+      audioUrl: "",
+
+      // 4. LenaMiu Mascot Image for "Run, Lumi, Run!"
+      // Paste a base64 data URI like "data:image/png;base64,iVBORw0KGgo..."
+      // If left empty "", a cute original starlight bunny mascot is drawn automatically.
+      // REPLACE WITH MASCOT HERE
+      MASCOT_IMAGE: "",
+
+      // 5. All Texts in English (en) and Brazilian Portuguese (pt)
+      texts: {
+        en: {
+          pageTitle: "Feliz aniversário, Mari! ✨",
+          musicOff: "Music: Off",
+          musicOn: "Music: On",
+
+          // Date status pill
+          dateBefore: "Almost your day! · 29 November",
+          dateOn: "Today is your day · 29 November",
+          dateAfter: "Celebrating you · 29 November",
+
+          // Scene 1: Opening
+          openingTitle: "Hii Bestie, here's a little stuff for your special day",
+          openingSubtitle: "a small digital keepsake from miles away.",
+          openGiftBtn: "Open your gift",
+
+          // Scene 2: Greeting
+          greetingDate: "29 November",
+          greetingPrefix: "Feliz aniversário, ",
+          greetingParagraphs: [
+            "Parabéns, bestie! Even with an ocean and a few time zones between us, today felt way too special not to make you a little corner of the internet of your own.",
+            "It still makes me smile thinking about when I first came across you on my TL, one of the things that stood out to me was how brave you seemed. You have this way of speaking your mind and standing by what you believe in, whether it's about the girls, the fandom, or just something you feel strongly about. And I really admire that about you. I think it's such a wonderful thing to be able to express yourself so openly, to not be afraid of letting people know where you stand, especially when it comes to things and people you care about. There's something really cool and cute about that, because I can't always say what I feel without overthink about it, so seeing someone who can be so unapologetically themselves is honestly refreshing lol.",
+            "Beyond all the fandom chaos and late-night scrolling, I really cherish the way you care about the girls, about your people. You bring so much warmth and honesty wherever you go, and I'm really lucky to call you my friend.",
+            "Take a deep breath today, eat something delicious, and scroll down. I made a tiny game and a birthday wish for you."
+          ],
+
+          // Scene 3: Game
+          gameEyebrow: "Little Arcade Surprise",
+          gameTitle: "Run, Lumi, Run!",
+          gameSubtitle: "Help Lumi hop over obstacles and collect treats to unlock little notes for you.",
+          scoreLabel: "Score:",
+          bestLabel: "Best:",
+          nextNotePrefix: "Next note:",
+          allNotesUnlocked: "All notes unlocked ✨",
+          tapHint: "Tap / Space to jump",
+          readyTitle: "Ready to run?",
+          readyDesc: "Tap the screen or press Space / Up arrow to jump over obstacles and catch floating treats.",
+          startBtn: "Start Running",
+          pausedTitle: "Paused",
+          pausedDesc: "Take your time! Tap below whenever you're ready to keep running.",
+          resumeBtn: "Resume",
+          gameOverTitle: "Oops! Try again?",
+          gameOverDesc: "Lumi tripped over a gift box — no worries, your unlocked notes stay safe!",
+          retryBtn: "Try Again",
+          finalUnlockTitle: "500 pts! Birthday letter unlocked ✨",
+          finalUnlockDesc: "The game paused automatically so you can read your special birthday message below.",
+          readLetterBtn: "Read Birthday Letter ↓",
+          keepRunningBtn: "Keep Running",
+          finalLetterEyebrow: "Final Milestone Unlocked · Special Surprise",
+          finalLetterHeading: "Happy birthday, bestie!",
+
+          // Scene 4: Wish
+          wishEyebrow: "A Quiet Moment",
+          wishTitle: "Make a wish",
+          wishPrompt: "Make a wish. I made one for you too.",
+          candleHint: "Tap the candle to blow it out ✨",
+          candleBlownHint: "Wish sent into the universe ✨",
+          wishGranted: "May this new year bring you gentle days, big reasons to smile, and every good thing your heart has been quietly hoping for.",
+          relightBtn: "Relight candle",
+
+          // Scene 5: Closing & Easter Egg
+          closingNote: "Sending warmth across the miles, always.",
+          signature: "Um beijo, tata.",
+          easterEggPS: "P.S. Tap-secret unlocked! Even when life gets busy or quiet between us, I'm always rooting for you from afar. Never forget how appreciated you are, bestie 💛",
+          downloadBtn: "Download Birthday Wishes",
+          downloadLockedHint: "Reach 500 pts in Run, Lumi, Run! to unlock your full birthday wishes first ✨",
+          downloadingText: "Preparing your keepsake card...",
+          downloadedText: "Saved! Check your downloads for your birthday wishes ✨",
+          replayGameBtn: "Replay the game",
+          readAgainBtn: "Read again"
+        },
+
+        pt: {
+          pageTitle: "Feliz aniversário, Mari! ✨",
+          musicOff: "Música: Off",
+          musicOn: "Música: On",
+
+          // Date status pill
+          dateBefore: "Quase o seu dia! · 29 de Novembro",
+          dateOn: "Hoje é o seu dia · 29 de Novembro",
+          dateAfter: "Celebrando você · 29 de Novembro",
+
+          // Scene 1: Opening
+          openingTitle: "Preparei um cantinho especial para um dia muito especial...",
+          openingSubtitle: "Uma pequena lembrança feita com carinho, mesmo de longe.",
+          openGiftBtn: "Abrir seu presente",
+
+          // Scene 2: Greeting
+          greetingDate: "29 de Novembro",
+          greetingPrefix: "Feliz aniversário, ",
+          greetingParagraphs: [
+            "Parabéns, bestie! Mesmo com um oceano e alguns fusos horários entre a gente, hoje é especial demais para passar sem um cantinho só seu por aqui.",
+            "Ainda sorrio lembrando de quando te vi pela primeira vez na minha TL — uma das coisas que mais me chamou atenção foi o quanto você parecia corajosa. Você tem esse jeito de falar o que pensa e defender aquilo em que acredita, seja sobre as meninas, o fandom ou qualquer coisa que você sinta com intensidade. E eu admiro muito isso em você. Acho maravilhoso conseguir se expressar tão abertamente, sem medo de mostrar onde você está, especialmente quando se trata das pessoas e coisas com que você se importa. Tem algo muito admirável e fofo nisso, porque nem sempre eu consigo dizer o que sinto sem pensar demais, então ver alguém que consegue ser tão autenticamente ela mesma é realmente inspirador, lol.",
+            "Além de toda a bagunça boa do fandom, eu admiro muito o jeito que você cuida das meninas e das suas pessoas. Você traz uma energia única e verdadeira por onde passa, e tenho muita sorte de ter você como amiga.",
+            "Respira fundo hoje, aproveita muito o seu dia e desce a página. Fiz um joguinho e um pedido de aniversário para você."
+          ],
+
+          // Scene 3: Game
+          gameEyebrow: "Pequena Surpresa",
+          gameTitle: "Run, Lumi, Run!",
+          gameSubtitle: "Ajude Lumi a pular os obstáculos e pegar docinhos para desbloquear recados.",
+          scoreLabel: "Pontos:",
+          bestLabel: "Recorde:",
+          nextNotePrefix: "Próximo recado:",
+          allNotesUnlocked: "Todos os recados abertos ✨",
+          tapHint: "Toque / Espaço para pular",
+          readyTitle: "Pronta para correr?",
+          readyDesc: "Toque na tela ou aperte Espaço / Seta para cima para pular e pegar os itens.",
+          startBtn: "Começar",
+          pausedTitle: "Pausado",
+          pausedDesc: "Sem pressa! Toque abaixo quando quiser continuar correndo.",
+          resumeBtn: "Continuar",
+          gameOverTitle: "Ops! Tentar de novo?",
+          gameOverDesc: "Lumi tropeçou em uma caixinha de presente — seus recados continuam salvos!",
+          retryBtn: "Jogar de novo",
+          finalUnlockTitle: "500 pts! Carta de aniversário desbloqueada ✨",
+          finalUnlockDesc: "O jogo pausou automaticamente para você ler sua mensagem especial logo abaixo.",
+          readLetterBtn: "Ler Carta de Aniversário ↓",
+          keepRunningBtn: "Continuar Correndo",
+          finalLetterEyebrow: "Última Meta Desbloqueada · Surpresa Especial",
+          finalLetterHeading: "Feliz aniversário, bestie!",
+
+          // Scene 4: Wish
+          wishEyebrow: "Um Momento Só Seu",
+          wishTitle: "Faça um pedido",
+          wishPrompt: "Faça um pedido. Eu também fiz um para você.",
+          candleHint: "Toque na vela para assoprar ✨",
+          candleBlownHint: "Pedido enviado ao universo ✨",
+          wishGranted: "Que este novo ciclo traga dias leves, motivos sinceros para sorrir e tudo de mais bonito que o seu coração deseja.",
+          relightBtn: "Acender vela novamente",
+
+          // Scene 5: Closing & Easter Egg
+          closingNote: "Mandando um abraço apertado através da distância, sempre.",
+          signature: "Um beijo, tata.",
+          easterEggPS: "P.S. Segredo desbloqueado! Mesmo de longe e na correria do dia a dia, estou sempre torcendo por você. Nunca se esqueça do quanto você é especial, bestie 💛",
+          downloadBtn: "Baixar Desejos de Aniversário",
+          downloadLockedHint: "Alcance 500 pts em Run, Lumi, Run! para desbloquear seus desejos de aniversário primeiro ✨",
+          downloadingText: "Preparando seu cartão...",
+          downloadedText: "Salvo! Confira seus downloads para ver seus desejos de aniversário ✨",
+          replayGameBtn: "Jogar novamente",
+          readAgainBtn: "Ler novamente"
+        }
+      },
+
+      // 6. Game Milestones (scores and unlocked messages)
+      // Tip: Keep scores achievable so she can unlock the full letter smoothly!
+      milestones: [
+        {
+          score: 50,
+          id: "m50",
+          isFinal: false,
+          badge: { en: "Note 1 · 50 pts", pt: "Recado 1 · 50 pts" },
+          message: {
+            en: "First milestone unlocked! Just a reminder that you deserve all the sweetness in the world today, Mari. Keep going! ✨",
+            pt: "Primeira meta desbloqueada! Só um lembrete de que você merece toda a doçura do mundo hoje, Mari. Continua! ✨"
+          }
+        },
+        {
+          score: 150,
+          id: "m150",
+          isFinal: false,
+          badge: { en: "Note 2 · 150 pts", pt: "Recado 2 · 150 pts" },
+          message: {
+            en: "Look at you go! Thank you for every fun conversation, every shared laugh on the TL, and for simply being you.",
+            pt: "Olha só você indo longe! Obrigada por cada conversa boa, cada risada na timeline e por simplesmente ser você."
+          }
+        },
+        {
+          score: 300,
+          id: "m300",
+          isFinal: false,
+          badge: { en: "Note 3 · 300 pts", pt: "Recado 3 · 300 pts" },
+          message: {
+            en: "Almost at the final surprise! Sending you warm hugs from across the ocean — you're doing amazing!",
+            pt: "Quase na surpresa final! Mandando um abraço bem apertado do outro lado do oceano — você está indo super bem!"
+          }
+        },
+        {
+          score: 500,
+          id: "m500",
+          isFinal: true,
+          badge: { en: "Final Surprise · 500 pts", pt: "Surpresa Final · 500 pts" },
+          // Verbatim heartfelt birthday letter
+          message: {
+            en: [
+              "Bestieee, it's your birthday today. It's kind of lovely when I think about it because you're born just four days apart from Lena and Miu, and possibly your little nephew too. I really hope he arrives safely and healthy, because that would be another little reason for you to smile today, and another days that follow🥹.",
+              "You have such a lovely way of caring about people, bestie. Maybe it's not always expressed in the same way as everyone else's, but it's there, in your own little ways, in the things you notice, the things you speak up about, and the way you show up for the people and things that matter to you. And I think that's something beautiful about you. There's something quite special about people who care deeply and aren't afraid to let that care show. I hope you never feel like you have to change that part of yourself 🥹.",
+              "Another year older, bestie, and hopefully another year closer to all the beautiful things life has waiting for you. I pray that God always watches over you, keeps you safe wherever life takes you, and gives you the strength to get through the difficult days without taking away your reasons to enjoy the good ones. I hope you find happiness in the big things you've been wishing for, but also in all the little things that make an ordinary day feel a little less ordinary. You're a really strong person, bestie, even if there are days when you don't quite see yourself that way. But I hope you know that being strong doesn't mean you always have to have everything figured out, or that you have to keep yourself together all the time. My bestie also a human too, you're allowed to feel tired, to have difficult days, to be uncertain, and to let other people take care of you sometimes, too🥹.",
+              "And when it comes to love, I hope life brings you someone who loves you for exactly who you are. Someone who doesn't make you feel like you need to be any different to deserve their affection. Someone who understands your heart, appreciates even the little things about you, and makes you feel safe enough to be completely yourself. I hope you find someone who takes care of you just as much as you take care of them, someone you can share both the beautiful and the difficult parts of life with. Someone who celebrates your happiness, holds your hand through the uncertainties, and doesn't disappear when life gets a little less gentle. You deserve that kind of tenderness, bestie.",
+              "More than anything, I just really wish for you to be happy. I know Brazil is such a long way from Thailand, and even farther from where I am, but I really hope that one day we'll get the chance to meet in person, and just talk about everything and nothing. Until then, always take a good care of yourself.",
+              "Happy birthday. May this new chapter be kinder to you, may your heart find more reasons to feel at ease, and may you never run out of things that make you smile. I hope you never lose that lovely smile of yours, but I also hope you always have people around who remind you that you don't have to smile through everything. Take good care of yourself, bestie. I wish you nothing but good things, today and in all the days to come.",
+              "Sending you the biggest hugs from afar. I miss you lots, bestie. Happy birthday once again🥹"
+            ],
+            pt: [
+              "Bestieee, hoje é o seu aniversário. Acho tão bonito pensar que você nasceu com apenas quatro dias de diferença da Lena e da Miu, e possivelmente do seu sobrinho também. Eu realmente torço para que ele chegue com muita saúde e segurança, porque seria mais um motivo lindo para você sorrir hoje e nos dias que virão🥹.",
+              "Você tem um jeito tão bonito de cuidar das pessoas, bestie. Talvez nem sempre seja expresso do mesmo jeito que todo mundo, mas está lá, nos seus pequenos gestos, nas coisas que você repara, no que você defende e na forma como você está presente pelo que importa para você. E eu acho isso lindo em você. Existe algo muito especial em pessoas que se importam profundamente e não têm medo de deixar esse carinho aparecer. Espero que você nunca sinta que precisa mudar essa parte de si mesma 🥹.",
+              "Mais um ano de vida, bestie, e espero que mais um ano perto de todas as coisas lindas que a vida guarda para você. Peço que Deus sempre olhe por você, te proteja por onde quer que a vida te leve e te dê forças para atravessar os dias difíceis sem tirar os seus motivos para aproveitar os dias bons. Espero que você encontre felicidade nas coisas grandes que vem desejando, mas também em todas as pequenas coisas que fazem um dia comum parecer menos comum. Você é uma pessoa muito forte, bestie, mesmo nos dias em que não se enxerga assim. Mas espero que você saiba que ser forte não significa ter tudo resolvido o tempo todo, nem precisar se manter firme sem descanso. Minha bestie também é humana, você tem o direito de se sentir cansada, de ter dias difíceis, de ter dúvidas e de deixar outras pessoas cuidarem de você às vezes também🥹.",
+              "E quando o assunto for amor, espero que a vida te traga alguém que te ame exatamente por quem você é. Alguém que não te faça sentir que precisa ser diferente para merecer afeto. Alguém que entenda o seu coração, valorize até os pequenos detalhes sobre você e te faça sentir segura o suficiente para ser completamente você mesma. Espero que você encontre alguém que cuide de você na mesma medida em que você cuida de quem ama, alguém com quem você possa dividir tanto as partes bonitas quanto as difíceis da vida. Alguém que celebre a sua felicidade, segure a sua mão nas incertezas e não desapareça quando a vida for menos gentil. Você merece esse tipo de ternura, bestie.",
+              "Acima de tudo, eu só desejo de verdade que você seja feliz. Eu sei que o Brasil fica tão longe da Tailândia, e ainda mais longe de onde eu estou, mas espero muito que um dia a gente tenha a chance de se encontrar pessoalmente e conversar sobre tudo e sobre nada. Até lá, cuide sempre muito bem de você.",
+              "Feliz aniversário. Que este novo capítulo seja mais gentil com você, que o seu coração encontre mais motivos para ficar em paz e que nunca te faltem coisas que te façam sorrir. Espero que você nunca perca esse sorriso lindo, mas também espero que sempre tenha pessoas por perto que te lembrem que você não precisa sorrir o tempo todo para aguentar tudo. Cuide bem de você, bestie. Te desejo apenas coisas boas, hoje e em todos os dias que virão.",
+              "Te mandando os abraços mais apertados daqui de longe. Sinto muito a sua falta, bestie. Feliz aniversário mais uma vez🥹"
+            ]
+          }
+        }
+      ]
+    };
+
+    /* ==========================================================================
+       IN-MEMORY STATE (NO localStorage OR sessionStorage)
+       ========================================================================== */
+    const state = {
+      lang: "en",
+      isOpened: false,
+      musicPlaying: false,
+      highScore: 0,
+      unlockedIds: new Set(),
+      candleBlown: false,
+      easterEggRevealed: false,
+      mascotImg: null,
+      mascotReady: false
+    };
+
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    /* ==========================================================================
+       INITIALIZE COLORS & OPTIONAL MASCOT IMAGE FROM CONFIG
+       ========================================================================== */
+    function applyConfigColors() {
+      const root = document.documentElement;
+      const c = CONFIG.colors;
+      if (!c) return;
+      if (c.bgCream) root.style.setProperty("--bg-cream", c.bgCream);
+      if (c.bgLavender) root.style.setProperty("--bg-lavender", c.bgLavender);
+      if (c.bgDustyPink) root.style.setProperty("--bg-dusty-pink", c.bgDustyPink);
+      if (c.lavenderDeep) root.style.setProperty("--lavender-deep", c.lavenderDeep);
+      if (c.dustyPinkDeep) root.style.setProperty("--dusty-pink-deep", c.dustyPinkDeep);
+      if (c.goldWarm) root.style.setProperty("--gold-warm", c.goldWarm);
+      if (c.brazilGreen) root.style.setProperty("--brazil-green", c.brazilGreen);
+      if (c.brazilYellow) root.style.setProperty("--brazil-yellow", c.brazilYellow);
+      if (c.textMain) root.style.setProperty("--text-main", c.textMain);
+    }
+
+    function loadMascotImage() {
+      if (CONFIG.MASCOT_IMAGE && CONFIG.MASCOT_IMAGE.trim() !== "") {
+        const img = new Image();
+        img.onload = () => {
+          state.mascotImg = img;
+          state.mascotReady = true;
+        };
+        img.src = CONFIG.MASCOT_IMAGE.trim();
+      }
+    }
+
+    /* ==========================================================================
+       DATE / COUNTDOWN STATUS HELPER
+       ========================================================================== */
+    function getDateStatusKey() {
+      if (CONFIG.previewDateMode === "before") return "dateBefore";
+      if (CONFIG.previewDateMode === "on") return "dateOn";
+
+      const now = new Date();
+      const month = now.getMonth() + 1;
+      const day = now.getDate();
+
+      if (month === CONFIG.birthdayMonth && day === CONFIG.birthdayDay) {
+        return "dateOn";
+      }
+      if (
+        month < CONFIG.birthdayMonth ||
+        (month === CONFIG.birthdayMonth && day < CONFIG.birthdayDay)
+      ) {
+        return "dateBefore";
+      }
+      return "dateAfter";
+    }
+
+    /* ==========================================================================
+       FORMAT PLACEHOLDERS NICELY IN GREETING LETTER
+       ========================================================================== */
+    function formatGreetingParagraph(text) {
+      // Safely escape HTML first, then highlight [PLACEHOLDERS] softly
+      const escaped = text
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+      return escaped.replace(/\[([^\]]+)\]/g, '<span class="placeholder-tag">[$1]</span>');
+    }
+
+    /* ==========================================================================
+       RENDER ALL BILINGUAL TEXTS
+       ========================================================================== */
+    function renderLanguage() {
+      const t = CONFIG.texts[state.lang];
+      document.title = t.pageTitle;
+      document.documentElement.lang = state.lang === "pt" ? "pt-BR" : "en";
+
+      // Top bar
+      document.getElementById("btn-lang-en").classList.toggle("active", state.lang === "en");
+      document.getElementById("btn-lang-pt").classList.toggle("active", state.lang === "pt");
+      document.getElementById("label-music").textContent = state.musicPlaying ? t.musicOn : t.musicOff;
+
+      // Scene 1
+      const statusKey = getDateStatusKey();
+      document.getElementById("date-status-text").textContent = t[statusKey];
+      document.getElementById("opening-title").textContent = t.openingTitle;
+      document.getElementById("opening-subtitle").textContent = t.openingSubtitle;
+      document.getElementById("btn-open-gift-text").textContent = t.openGiftBtn;
+
+      // Scene 2
+      document.getElementById("greeting-date").textContent = t.greetingDate;
+      document.getElementById("greeting-title").innerHTML =
+        `${t.greetingPrefix}<span class="name-script">${CONFIG.recipientName}!</span>`;
+
+      const letterContainer = document.getElementById("greeting-letter-body");
+      letterContainer.innerHTML = t.greetingParagraphs
+        .map((p) => `<p>${formatGreetingParagraph(p)}</p>`)
+        .join("");
+
+      // Scene 3
+      document.getElementById("game-eyebrow").textContent = t.gameEyebrow;
+      document.getElementById("game-heading").textContent = t.gameTitle;
+      document.getElementById("game-subtitle").textContent = t.gameSubtitle;
+      document.getElementById("hud-score-label").textContent = t.scoreLabel;
+      document.getElementById("hud-best-label").textContent = t.bestLabel;
+      document.getElementById("game-tap-hint").textContent = t.tapHint;
+      updateNextMilestoneHint();
+      updateGameOverlayText();
+      renderUnlockedMilestones();
+
+      // Scene 4
+      document.getElementById("wish-eyebrow").textContent = t.wishEyebrow;
+      document.getElementById("wish-heading").textContent = t.wishTitle;
+      document.getElementById("wish-prompt").textContent = t.wishPrompt;
+      document.getElementById("candle-hint").textContent = state.candleBlown
+        ? t.candleBlownHint
+        : t.candleHint;
+      document.getElementById("wish-granted-text").textContent = t.wishGranted;
+      document.getElementById("btn-relight").textContent = t.relightBtn;
+
+      // Scene 5
+      document.getElementById("closing-note").textContent = t.closingNote;
+      document.getElementById("btn-signature").textContent = t.signature;
+      document.getElementById("easter-egg-ps").textContent = t.easterEggPS;
+      document.getElementById("btn-download-text").textContent = t.downloadBtn;
+      document.getElementById("btn-replay-text").textContent = t.replayGameBtn;
+      document.getElementById("btn-read-again-text").textContent = t.readAgainBtn;
+    }
+
+    /* ==========================================================================
+       SOFT BACKGROUND AUDIO (CONFIG.audioUrl OR GENTLE BUILT-IN MUSIC BOX)
+       ========================================================================== */
+    let customAudioEl = null;
+    let audioCtx = null;
+    let musicBoxTimer = null;
+
+    function startGentleMusicBox() {
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        if (!audioCtx) audioCtx = new AudioContextClass();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+
+        // Soft pentatonic / lullaby notes in Hz (gentle, airy, non-intrusive)
+        const notes = [523.25, 659.25, 783.99, 987.77, 783.99, 659.25, 587.33, 698.46, 880.0, 698.46];
+        let step = 0;
+
+        const playChime = () => {
+          if (!state.musicPlaying || !audioCtx) return;
+          const now = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(notes[step % notes.length], now);
+
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.exponentialRampToValueAtTime(0.028, now + 0.08);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.4);
+
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 1.45);
+
+          step++;
+        };
+
+        playChime();
+        musicBoxTimer = window.setInterval(playChime, 950);
+      } catch (err) {
+        // Gracefully ignore if browser blocks Web Audio
+      }
+    }
+
+    function stopGentleMusicBox() {
+      if (musicBoxTimer) {
+        clearInterval(musicBoxTimer);
+        musicBoxTimer = null;
+      }
+    }
+
+    function toggleMusic() {
+      state.musicPlaying = !state.musicPlaying;
+      const btn = document.getElementById("btn-music-toggle");
+      btn.classList.toggle("music-on", state.musicPlaying);
+      btn.setAttribute("aria-pressed", String(state.musicPlaying));
+
+      if (CONFIG.audioUrl && CONFIG.audioUrl.trim() !== "") {
+        if (!customAudioEl) {
+          customAudioEl = new Audio(CONFIG.audioUrl.trim());
+          customAudioEl.loop = true;
+          customAudioEl.volume = 0.45;
+        }
+        if (state.musicPlaying) {
+          customAudioEl.play().catch(() => {});
+        } else {
+          customAudioEl.pause();
+        }
+      } else {
+        if (state.musicPlaying) {
+          startGentleMusicBox();
+        } else {
+          stopGentleMusicBox();
+        }
+      }
+
+      renderLanguage();
+    }
+
+    /* ==========================================================================
+       AMBIENT FLOATING SPARKLES & PETALS + CELEBRATION CONFETTI/BALLOONS
+       ========================================================================== */
+    const ambientCanvas = document.getElementById("ambient-canvas");
+    const ambientCtx = ambientCanvas.getContext("2d");
+    let ambientParticles = [];
+
+    const celebCanvas = document.getElementById("celebration-canvas");
+    const celebCtx = celebCanvas.getContext("2d");
+    let celebItems = [];
+
+    function resizeOverlayCanvases() {
+      ambientCanvas.width = window.innerWidth;
+      ambientCanvas.height = window.innerHeight;
+      celebCanvas.width = window.innerWidth;
+      celebCanvas.height = window.innerHeight;
+    }
+
+    function initAmbientParticles() {
+      ambientParticles = [];
+      if (prefersReducedMotion) return;
+      const count = Math.min(28, Math.floor(window.innerWidth / 28));
+      const palette = [
+        "rgba(203, 187, 232, 0.48)",
+        "rgba(223, 163, 181, 0.45)",
+        "rgba(227, 190, 104, 0.45)",
+        "rgba(110, 155, 123, 0.25)"
+      ];
+      for (let i = 0; i < count; i++) {
+        ambientParticles.push({
+          x: Math.random() * window.innerWidth,
+          y: Math.random() * window.innerHeight,
+          r: 2 + Math.random() * 4.5,
+          vx: (Math.random() - 0.5) * 0.28,
+          vy: -0.18 - Math.random() * 0.32,
+          phase: Math.random() * Math.PI * 2,
+          color: palette[i % palette.length],
+          isStar: i % 3 === 0
+        });
+      }
+    }
+
+    function spawnCelebration(includeBalloons = false) {
+      if (prefersReducedMotion) return;
+      const colors = ["#cbbbe8", "#dfa3b5", "#e3be68", "#8cb698", "#f6e8c8"];
+      const count = includeBalloons ? 55 : 32;
+
+      for (let i = 0; i < count; i++) {
+        celebItems.push({
+          kind: "petal",
+          x: window.innerWidth * (0.2 + Math.random() * 0.6),
+          y: window.innerHeight * 0.42,
+          vx: (Math.random() - 0.5) * 7,
+          vy: -3 - Math.random() * 6,
+          gravity: 0.14 + Math.random() * 0.08,
+          size: 5 + Math.random() * 5,
+          rot: Math.random() * Math.PI * 2,
+          vRot: (Math.random() - 0.5) * 0.15,
+          color: colors[i % colors.length],
+          life: 1
+        });
+      }
+
+      if (includeBalloons) {
+        const balloonColors = [
+          "rgba(203, 187, 232, 0.85)",
+          "rgba(223, 163, 181, 0.85)",
+          "rgba(235, 200, 118, 0.82)",
+          "rgba(136, 177, 148, 0.78)"
+        ];
+        for (let b = 0; b < 7; b++) {
+          celebItems.push({
+            kind: "balloon",
+            x: window.innerWidth * (0.12 + (b / 6) * 0.76),
+            y: window.innerHeight + 40 + Math.random() * 80,
+            vx: (Math.random() - 0.5) * 0.6,
+            vy: -1.8 - Math.random() * 1.1,
+            size: 18 + Math.random() * 7,
+            phase: Math.random() * Math.PI * 2,
+            color: balloonColors[b % balloonColors.length],
+            life: 1
+          });
+        }
+      }
+    }
+
+    function renderAmbientAndCelebration() {
+      // Ambient loop
+      ambientCtx.clearRect(0, 0, ambientCanvas.width, ambientCanvas.height);
+      if (!document.hidden && !prefersReducedMotion) {
+        for (const p of ambientParticles) {
+          p.phase += 0.015;
+          p.x += p.vx + Math.sin(p.phase) * 0.22;
+          p.y += p.vy;
+
+          if (p.y < -12) {
+            p.y = ambientCanvas.height + 12;
+            p.x = Math.random() * ambientCanvas.width;
+          }
+          if (p.x < -12) p.x = ambientCanvas.width + 12;
+          if (p.x > ambientCanvas.width + 12) p.x = -12;
+
+          ambientCtx.save();
+          ambientCtx.fillStyle = p.color;
+          ambientCtx.translate(p.x, p.y);
+          if (p.isStar) {
+            ambientCtx.rotate(p.phase * 0.5);
+            ambientCtx.beginPath();
+            for (let s = 0; s < 4; s++) {
+              const a = (s * Math.PI) / 2;
+              ambientCtx.lineTo(Math.cos(a) * p.r * 1.5, Math.sin(a) * p.r * 1.5);
+              ambientCtx.lineTo(
+                Math.cos(a + Math.PI / 4) * p.r * 0.45,
+                Math.sin(a + Math.PI / 4) * p.r * 0.45
+              );
+            }
+            ambientCtx.closePath();
+            ambientCtx.fill();
+          } else {
+            ambientCtx.rotate(p.phase);
+            ambientCtx.beginPath();
+            ambientCtx.ellipse(0, 0, p.r * 1.2, p.r * 0.7, 0, 0, Math.PI * 2);
+            ambientCtx.fill();
+          }
+          ambientCtx.restore();
+        }
+      }
+
+      // Celebration overlay loop
+      celebCtx.clearRect(0, 0, celebCanvas.width, celebCanvas.height);
+      if (celebItems.length > 0 && !document.hidden) {
+        for (let i = celebItems.length - 1; i >= 0; i--) {
+          const item = celebItems[i];
+          if (item.kind === "petal") {
+            item.vy += item.gravity;
+            item.x += item.vx;
+            item.y += item.vy;
+            item.rot += item.vRot;
+            item.life -= 0.011;
+
+            if (item.life <= 0 || item.y > celebCanvas.height + 30) {
+              celebItems.splice(i, 1);
+              continue;
+            }
+            celebCtx.save();
+            celebCtx.globalAlpha = Math.max(0, item.life);
+            celebCtx.translate(item.x, item.y);
+            celebCtx.rotate(item.rot);
+            celebCtx.fillStyle = item.color;
+            celebCtx.beginPath();
+            celebCtx.ellipse(0, 0, item.size, item.size * 0.55, 0, 0, Math.PI * 2);
+            celebCtx.fill();
+            celebCtx.restore();
+          } else if (item.kind === "balloon") {
+            item.phase += 0.03;
+            item.x += item.vx + Math.sin(item.phase) * 0.5;
+            item.y += item.vy;
+            if (item.y < -90) {
+              celebItems.splice(i, 1);
+              continue;
+            }
+            celebCtx.save();
+            celebCtx.translate(item.x, item.y);
+            // String
+            celebCtx.strokeStyle = "rgba(197, 152, 73, 0.45)";
+            celebCtx.lineWidth = 1.2;
+            celebCtx.beginPath();
+            celebCtx.moveTo(0, item.size * 1.15);
+            celebCtx.quadraticCurveTo(6, item.size * 1.8, -2, item.size * 2.5);
+            celebCtx.stroke();
+            // Balloon oval
+            celebCtx.fillStyle = item.color;
+            celebCtx.beginPath();
+            celebCtx.ellipse(0, 0, item.size * 0.88, item.size * 1.12, 0, 0, Math.PI * 2);
+            celebCtx.fill();
+            // Soft highlight
+            celebCtx.fillStyle = "rgba(255,255,255,0.45)";
+            celebCtx.beginPath();
+            celebCtx.ellipse(-item.size * 0.28, -item.size * 0.35, item.size * 0.18, item.size * 0.32, -0.3, 0, Math.PI * 2);
+            celebCtx.fill();
+            celebCtx.restore();
+          }
+        }
+      }
+
+      requestAnimationFrame(renderAmbientAndCelebration);
+    }
+
+    /* ==========================================================================
+       SCENE 3: "RUN, LUMI, RUN!" ENDLESS RUNNER (HTML5 CANVAS @ 60FPS)
+       ========================================================================== */
+    const gameCanvas = document.getElementById("lumi-canvas");
+    const gCtx = gameCanvas.getContext("2d");
+
+    const game = {
+      status: "idle", // "idle" | "playing" | "paused" | "gameover"
+      finalUnlockPause: false,
+      pauseCooldownUntil: 0,
+      score: 0,
+      distanceAcc: 0,
+      speed: 255, // px/sec initial gentle speed
+      baseSpeed: 255,
+      maxSpeed: 540,
+      groundY: 226,
+      worldScroll: 0,
+      lastTime: 0,
+      spawnTimer: 1.1,
+      collectTimer: 0.9,
+      obstacles: [],
+      collectibles: [],
+      floatingTexts: [],
+      sparkles: [],
+      clouds: [
+        { x: 90, y: 46, scale: 0.95 },
+        { x: 310, y: 34, scale: 1.15 },
+        { x: 520, y: 58, scale: 0.85 }
+      ],
+      player: {
+        x: 32,
+        y: 0,
+        width: 58,
+        height: 63,
+        vy: 0,
+        gravity: 1580,
+        jumpForce: -565,
+        grounded: true,
+        runCycle: 0
+      }
+    };
+
+    function resizeGameCanvas() {
+      const wrapper = document.getElementById("canvas-wrapper");
+      if (!wrapper) return;
+      const rect = wrapper.getBoundingClientRect();
+      const containerW = Math.max(280, Math.round(rect.width || 640));
+      const cssH = window.innerWidth >= 640 ? 285 : 245;
+      // Widen the virtual runway on phones so obstacles are visible much earlier
+      const logicalW = Math.max(430, containerW);
+      const viewScale = logicalW / containerW;
+      const logicalH = Math.round(cssH * viewScale);
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      game.logicalWidth = logicalW;
+      game.logicalHeight = logicalH;
+      game.groundY = logicalH - 44;
+
+      gameCanvas.style.height = `${cssH}px`;
+      gameCanvas.width = Math.round(containerW * dpr);
+      gameCanvas.height = Math.round(cssH * dpr);
+      gCtx.setTransform(dpr / viewScale, 0, 0, dpr / viewScale, 0, 0);
+
+      // Adjust Lumi's size & horizontal position gently between mobile and desktop
+      const isDesktop = window.innerWidth >= 640;
+      game.player.x = isDesktop ? 44 : 30;
+      game.player.width = isDesktop ? 64 : 56;
+      game.player.height = isDesktop ? 69 : 60;
+
+      if (game.player.grounded || game.status === "idle") {
+        game.player.y = game.groundY - game.player.height;
+      }
+    }
+
+    function updateNextMilestoneHint() {
+      const t = CONFIG.texts[state.lang];
+      const hintEl = document.getElementById("hud-milestone-hint");
+      if (!hintEl) return;
+
+      const nextMilestone = CONFIG.milestones.find((m) => !state.unlockedIds.has(m.id));
+      if (nextMilestone) {
+        hintEl.textContent = `${t.nextNotePrefix} ${nextMilestone.score} pts`;
+      } else {
+        hintEl.textContent = t.allNotesUnlocked;
+      }
+    }
+
+    function updateGameOverlayText() {
+      const t = CONFIG.texts[state.lang];
+      const overlay = document.getElementById("game-overlay");
+      const titleEl = document.getElementById("game-overlay-title");
+      const descEl = document.getElementById("game-overlay-desc");
+      const actionBtn = document.getElementById("btn-game-action");
+      const readLetterBtn = document.getElementById("btn-game-read-letter");
+
+      if (!overlay) return;
+
+      if (game.status === "playing") {
+        overlay.classList.add("is-hidden");
+        return;
+      }
+
+      overlay.classList.remove("is-hidden");
+      readLetterBtn.classList.add("is-hidden");
+
+      if (game.status === "idle") {
+        titleEl.textContent = t.readyTitle;
+        descEl.textContent = t.readyDesc;
+        actionBtn.textContent = t.startBtn;
+      } else if (game.status === "paused") {
+        if (game.finalUnlockPause) {
+          titleEl.textContent = t.finalUnlockTitle;
+          descEl.textContent = t.finalUnlockDesc;
+          actionBtn.textContent = t.keepRunningBtn;
+          readLetterBtn.textContent = t.readLetterBtn;
+          readLetterBtn.classList.remove("is-hidden");
+        } else {
+          titleEl.textContent = t.pausedTitle;
+          descEl.textContent = t.pausedDesc;
+          actionBtn.textContent = t.resumeBtn;
+        }
+      } else if (game.status === "gameover") {
+        titleEl.textContent = t.gameOverTitle;
+        descEl.textContent = t.gameOverDesc;
+        actionBtn.textContent = t.retryBtn;
+      }
+    }
+
+    function renderUnlockedMilestones() {
+      const t = CONFIG.texts[state.lang];
+      const shelf = document.getElementById("milestones-shelf");
+      const finalContainer = document.getElementById("final-surprise-container");
+      if (!shelf || !finalContainer) return;
+
+      const unlockedRegular = CONFIG.milestones.filter(
+        (m) => !m.isFinal && state.unlockedIds.has(m.id)
+      );
+
+      shelf.innerHTML = unlockedRegular
+        .map(
+          (m) => `
+          <div class="milestone-toast">
+            <div class="milestone-toast-header">
+              <span class="milestone-badge">${m.badge[state.lang]}</span>
+              <span aria-hidden="true">✦</span>
+            </div>
+            <p class="milestone-toast-body">${m.message[state.lang]}</p>
+          </div>
+        `
+        )
+        .join("");
+
+      const finalMilestone = CONFIG.milestones.find((m) => m.isFinal);
+      if (finalMilestone && state.unlockedIds.has(finalMilestone.id)) {
+        const paragraphs = Array.isArray(finalMilestone.message[state.lang])
+          ? finalMilestone.message[state.lang]
+          : [finalMilestone.message[state.lang]];
+
+        finalContainer.innerHTML = `
+          <article class="final-surprise-card">
+            <div class="final-surprise-header">
+              <p class="section-eyebrow">${t.finalLetterEyebrow}</p>
+              <h3 class="final-surprise-title">${t.finalLetterHeading}</h3>
+              <div class="ornament-divider" aria-hidden="true">
+                <span class="ornament-line"></span>
+                <span>✦</span>
+                <span class="ornament-line"></span>
+              </div>
+            </div>
+            <div class="final-surprise-letter">
+              ${paragraphs.map((p) => `<p>${p}</p>`).join("")}
+            </div>
+            <div class="final-surprise-actions">
+              <button type="button" class="btn-primary" id="btn-final-download">
+                <span aria-hidden="true">↓</span>
+                <span>${t.downloadBtn}</span>
+              </button>
+            </div>
+          </article>
+        `;
+
+        const finalDownloadBtn = document.getElementById("btn-final-download");
+        if (finalDownloadBtn) {
+          finalDownloadBtn.addEventListener("click", downloadBirthdayCard);
+        }
+      } else {
+        finalContainer.innerHTML = "";
+      }
+    }
+
+    function spawnGameSparkles(x, y, color, count = 8) {
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + Math.random() * 0.4;
+        const speed = 45 + Math.random() * 75;
+        game.sparkles.push({
+          x,
+          y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 20,
+          r: 2 + Math.random() * 2.2,
+          color,
+          life: 1
+        });
+      }
+    }
+
+    function checkMilestones() {
+      for (const m of CONFIG.milestones) {
+        if (game.score >= m.score && !state.unlockedIds.has(m.id)) {
+          state.unlockedIds.add(m.id);
+          renderUnlockedMilestones();
+          updateNextMilestoneHint();
+          spawnCelebration(Boolean(m.isFinal));
+          spawnGameSparkles(
+            game.player.x + game.player.width / 2,
+            game.player.y + 16,
+            "#e3be68",
+            16
+          );
+
+          if (m.isFinal) {
+            game.status = "paused";
+            game.finalUnlockPause = true;
+            game.pauseCooldownUntil = performance.now() + 700;
+            updateGameOverlayText();
+            break;
+          }
+        }
+      }
+    }
+
+    function startGame() {
+      game.score = 0;
+      game.distanceAcc = 0;
+      game.speed = game.baseSpeed;
+      game.obstacles = [];
+      game.collectibles = [];
+      game.floatingTexts = [];
+      game.sparkles = [];
+      game.spawnTimer = 0.95;
+      game.collectTimer = 0.8;
+
+      game.player.y = game.groundY - game.player.height;
+      game.player.vy = 0;
+      game.player.grounded = true;
+
+      game.status = "playing";
+      game.finalUnlockPause = false;
+      game.lastTime = performance.now();
+
+      document.getElementById("hud-score").textContent = "0";
+      updateNextMilestoneHint();
+      updateGameOverlayText();
+      jumpPlayer();
+    }
+
+    function resumeGame() {
+      game.status = "playing";
+      game.finalUnlockPause = false;
+      game.lastTime = performance.now();
+      updateGameOverlayText();
+    }
+
+    function jumpPlayer() {
+      if (performance.now() < game.pauseCooldownUntil) return;
+
+      if (game.status === "idle" || game.status === "gameover") {
+        startGame();
+        return;
+      }
+
+      if (game.status === "paused") {
+        resumeGame();
+        return;
+      }
+
+      if (game.status === "playing" && game.player.grounded) {
+        game.player.vy = game.player.jumpForce;
+        game.player.grounded = false;
+        spawnGameSparkles(game.player.x + 24, game.groundY - 4, "#cbbbe8", 6);
+      }
+    }
+
+    function spawnObstacle() {
+      const w = game.logicalWidth || 640;
+      const types = ["boba", "gift", "star"];
+      const type = types[Math.floor(Math.random() * types.length)];
+      const dims =
+        type === "boba"
+          ? { width: 25, height: 30 }
+          : type === "gift"
+            ? { width: 28, height: 27 }
+            : { width: 26, height: 26 };
+
+      game.obstacles.push({
+        type,
+        x: w + 24,
+        y: game.groundY - dims.height,
+        width: dims.width,
+        height: dims.height
+      });
+    }
+
+    function spawnCollectible() {
+      const w = game.logicalWidth || 640;
+      const options = [
+        { type: "boba", points: 15 },
+        { type: "bear", points: 20 },
+        { type: "butterfly", points: 25 }
+      ];
+      const pick = options[Math.floor(Math.random() * options.length)];
+      const lift = 38 + Math.random() * 52;
+
+      game.collectibles.push({
+        type: pick.type,
+        points: pick.points,
+        x: w + 30,
+        y: game.groundY - lift,
+        bobPhase: Math.random() * Math.PI * 2
+      });
+    }
+
+    function updateGame(dt) {
+      const w = game.logicalWidth || 640;
+
+      // Gentle ambient cloud drift even while idle
+      for (const cloud of game.clouds) {
+        cloud.x -= 14 * dt;
+        if (cloud.x < -70) cloud.x = w + 70;
+      }
+
+      if (game.status !== "playing") return;
+
+      // Scroll world & gently increase speed
+      game.worldScroll += game.speed * dt;
+      game.speed = Math.min(game.maxSpeed, game.speed + 4.2 * dt);
+
+      // Distance-based score
+      game.distanceAcc += game.speed * dt * 0.045;
+      if (game.distanceAcc >= 1) {
+        const gained = Math.floor(game.distanceAcc);
+        game.distanceAcc -= gained;
+        game.score += gained;
+        document.getElementById("hud-score").textContent = String(game.score);
+
+        if (game.score > state.highScore) {
+          state.highScore = game.score;
+          document.getElementById("hud-best").textContent = String(state.highScore);
+        }
+        checkMilestones();
+        if (game.status !== "playing") return;
+      }
+
+      // Update player jump & gravity
+      const p = game.player;
+      p.vy += p.gravity * dt;
+      p.y += p.vy * dt;
+
+      const floorY = game.groundY - p.height;
+      if (p.y >= floorY) {
+        p.y = floorY;
+        p.vy = 0;
+        p.grounded = true;
+      }
+      if (p.grounded) {
+        p.runCycle += dt * (game.speed / 32);
+      }
+
+      // Spawn obstacles
+      game.spawnTimer -= dt;
+      if (game.spawnTimer <= 0) {
+        spawnObstacle();
+        const speedFactor = game.baseSpeed / game.speed;
+        game.spawnTimer = (1.15 + Math.random() * 0.85) * speedFactor;
+      }
+
+      // Spawn collectibles
+      game.collectTimer -= dt;
+      if (game.collectTimer <= 0) {
+        spawnCollectible();
+        game.collectTimer = 1.35 + Math.random() * 1.1;
+      }
+
+      // Forgiving player hitbox (inset so near-misses feel fair)
+      const pHit = {
+        left: p.x + 18,
+        right: p.x + p.width - 14,
+        top: p.y + 14,
+        bottom: p.y + p.height - 6
+      };
+
+      // Update obstacles & check collisions
+      for (let i = game.obstacles.length - 1; i >= 0; i--) {
+        const ob = game.obstacles[i];
+        ob.x -= game.speed * dt;
+
+        if (ob.x + ob.width < -30) {
+          game.obstacles.splice(i, 1);
+          continue;
+        }
+
+        const obHit = {
+          left: ob.x + 5,
+          right: ob.x + ob.width - 5,
+          top: ob.y + 5,
+          bottom: ob.y + ob.height - 2
+        };
+
+        const overlaps =
+          pHit.right > obHit.left &&
+          pHit.left < obHit.right &&
+          pHit.bottom > obHit.top &&
+          pHit.top < obHit.bottom;
+
+        if (overlaps) {
+          game.status = "gameover";
+          updateGameOverlayText();
+          return;
+        }
+      }
+
+      // Update collectibles & award bonus points
+      for (let i = game.collectibles.length - 1; i >= 0; i--) {
+        const col = game.collectibles[i];
+        col.x -= game.speed * 0.94 * dt;
+        col.bobPhase += 4.2 * dt;
+
+        if (col.x < -30) {
+          game.collectibles.splice(i, 1);
+          continue;
+        }
+
+        const colHit = {
+          left: col.x - 14,
+          right: col.x + 14,
+          top: col.y - 14,
+          bottom: col.y + 14
+        };
+
+        const collected =
+          pHit.right > colHit.left &&
+          pHit.left < colHit.right &&
+          pHit.bottom > colHit.top &&
+          pHit.top < colHit.bottom;
+
+        if (collected) {
+          game.score += col.points;
+          document.getElementById("hud-score").textContent = String(game.score);
+          if (game.score > state.highScore) {
+            state.highScore = game.score;
+            document.getElementById("hud-best").textContent = String(state.highScore);
+          }
+
+          game.floatingTexts.push({
+            text: `+${col.points}`,
+            x: col.x,
+            y: col.y - 8,
+            life: 1
+          });
+          spawnGameSparkles(col.x, col.y, "#e3be68", 8);
+          game.collectibles.splice(i, 1);
+          checkMilestones();
+          if (game.status !== "playing") return;
+        }
+      }
+
+      // Update sparkles
+      for (let i = game.sparkles.length - 1; i >= 0; i--) {
+        const sp = game.sparkles[i];
+        sp.x += sp.vx * dt;
+        sp.y += sp.vy * dt;
+        sp.life -= 2.1 * dt;
+        if (sp.life <= 0) game.sparkles.splice(i, 1);
+      }
+
+      // Update floating bonus score popups
+      for (let i = game.floatingTexts.length - 1; i >= 0; i--) {
+        const ft = game.floatingTexts[i];
+        ft.y -= 34 * dt;
+        ft.life -= 1.35 * dt;
+        if (ft.life <= 0) game.floatingTexts.splice(i, 1);
+      }
+    }
+
+    function drawGameBackground(w, h) {
+      // Soft pastel sunset-lavender sky gradient
+      const sky = gCtx.createLinearGradient(0, 0, 0, game.groundY);
+      sky.addColorStop(0, "#eee6f8");
+      sky.addColorStop(0.55, "#fae9f0");
+      sky.addColorStop(1, "#fdf5e9");
+      gCtx.fillStyle = sky;
+      gCtx.fillRect(0, 0, w, game.groundY);
+
+      // Soft warm golden sun glow in the distance
+      const sunX = w * 0.78;
+      const sunY = game.groundY * 0.34;
+      const sunGlow = gCtx.createRadialGradient(sunX, sunY, 6, sunX, sunY, 54);
+      sunGlow.addColorStop(0, "rgba(255, 241, 194, 0.95)");
+      sunGlow.addColorStop(0.45, "rgba(229, 190, 83, 0.28)");
+      sunGlow.addColorStop(1, "rgba(229, 190, 83, 0)");
+      gCtx.fillStyle = sunGlow;
+      gCtx.beginPath();
+      gCtx.arc(sunX, sunY, 54, 0, Math.PI * 2);
+      gCtx.fill();
+
+      // Drifting pastel clouds
+      gCtx.fillStyle = "rgba(255, 252, 249, 0.82)";
+      for (const c of game.clouds) {
+        gCtx.save();
+        gCtx.translate(c.x, c.y);
+        gCtx.scale(c.scale, c.scale);
+        gCtx.beginPath();
+        gCtx.arc(0, 0, 16, 0, Math.PI * 2);
+        gCtx.arc(15, -4, 19, 0, Math.PI * 2);
+        gCtx.arc(32, 0, 15, 0, Math.PI * 2);
+        gCtx.fill();
+        gCtx.restore();
+      }
+
+      // Distant parallax lavender hills
+      const farOffset = (game.worldScroll * 0.14) % 240;
+      gCtx.fillStyle = "rgba(203, 187, 232, 0.36)";
+      gCtx.beginPath();
+      gCtx.moveTo(0, game.groundY);
+      for (let x = -240; x <= w + 240; x += 120) {
+        const peakY = game.groundY - 38 - Math.sin((x / 120) * 1.3) * 14;
+        gCtx.quadraticCurveTo(x - farOffset + 60, peakY - 18, x - farOffset + 120, peakY);
+      }
+      gCtx.lineTo(w, game.groundY);
+      gCtx.closePath();
+      gCtx.fill();
+
+      // Closer parallax soft sage-pink hills
+      const nearOffset = (game.worldScroll * 0.32) % 200;
+      gCtx.fillStyle = "rgba(110, 155, 123, 0.16)";
+      gCtx.beginPath();
+      gCtx.moveTo(0, game.groundY);
+      for (let x = -200; x <= w + 200; x += 100) {
+        const peakY = game.groundY - 20 - Math.cos((x / 100) * 1.1) * 9;
+        gCtx.quadraticCurveTo(x - nearOffset + 50, peakY - 12, x - nearOffset + 100, peakY);
+      }
+      gCtx.lineTo(w, game.groundY);
+      gCtx.closePath();
+      gCtx.fill();
+
+      // Ground path fill
+      const groundGrad = gCtx.createLinearGradient(0, game.groundY, 0, h);
+      groundGrad.addColorStop(0, "#f7edf2");
+      groundGrad.addColorStop(1, "#efe3f4");
+      gCtx.fillStyle = groundGrad;
+      gCtx.fillRect(0, game.groundY, w, h - game.groundY);
+
+      // Crisp warm-gold path border line
+      gCtx.strokeStyle = "rgba(197, 152, 73, 0.55)";
+      gCtx.lineWidth = 2;
+      gCtx.beginPath();
+      gCtx.moveTo(0, game.groundY);
+      gCtx.lineTo(w, game.groundY);
+      gCtx.stroke();
+
+      // Scrolling path pebbles & tiny Brazilian green grass tufts
+      const step = 48;
+      const groundShift = game.worldScroll % step;
+      for (let x = -step; x <= w + step; x += step) {
+        const px = x - groundShift;
+        gCtx.fillStyle = "rgba(197, 152, 73, 0.35)";
+        gCtx.beginPath();
+        gCtx.arc(px + 12, game.groundY + 14, 2, 0, Math.PI * 2);
+        gCtx.arc(px + 34, game.groundY + 24, 1.5, 0, Math.PI * 2);
+        gCtx.fill();
+
+        // Tiny soft-green grass blades
+        gCtx.strokeStyle = "rgba(110, 155, 123, 0.45)";
+        gCtx.lineWidth = 1.4;
+        gCtx.beginPath();
+        gCtx.moveTo(px + 22, game.groundY);
+        gCtx.lineTo(px + 20, game.groundY - 5);
+        gCtx.moveTo(px + 24, game.groundY);
+        gCtx.lineTo(px + 27, game.groundY - 4);
+        gCtx.stroke();
+      }
+    }
+
+    function drawLumiPlayer() {
+      const p = game.player;
+      const bob = p.grounded ? Math.sin(p.runCycle * 1.4) * 1.4 : -1.8;
+      const wingFlutter = Math.sin(p.runCycle * 1.9) * 0.13;
+      const wheelAngle = game.worldScroll * 0.13;
+      const scaleX = p.width / 76;
+      const scaleY = p.height / 82;
+
+      gCtx.save();
+      gCtx.translate(p.x, p.y + bob);
+      gCtx.scale(scaleX, scaleY);
+
+      // Soft ground shadow beneath the mini sportbike
+      gCtx.fillStyle = "rgba(98, 78, 133, 0.16)";
+      gCtx.beginPath();
+      gCtx.ellipse(40, 82 - bob / scaleY + 1, p.grounded ? 29 : 20, 4.5, 0, 0, Math.PI * 2);
+      gCtx.fill();
+
+      // If user supplied a custom mascot data URI in CONFIG.MASCOT_IMAGE, draw it!
+      if (state.mascotReady && state.mascotImg) {
+        gCtx.drawImage(state.mascotImg, 0, 0, 76, 82);
+        gCtx.restore();
+        return;
+      }
+
+      // 1. Pastel-Pink Daisy Butterfly Wings (back of brown overalls)
+      gCtx.save();
+      gCtx.translate(22, 54);
+      gCtx.rotate(wingFlutter);
+
+      // Upper pink wing lobe
+      gCtx.fillStyle = "#f7c4dc";
+      gCtx.strokeStyle = "#dc93b5";
+      gCtx.lineWidth = 1.2;
+      gCtx.beginPath();
+      gCtx.moveTo(0, 0);
+      gCtx.bezierCurveTo(-12, -8, -24, -6, -22, 3);
+      gCtx.bezierCurveTo(-20, 10, -8, 10, 0, 5);
+      gCtx.closePath();
+      gCtx.fill();
+      gCtx.stroke();
+
+      // Lower pink wing lobe
+      gCtx.beginPath();
+      gCtx.moveTo(0, 4);
+      gCtx.bezierCurveTo(-11, 7, -16, 18, -9, 23);
+      gCtx.bezierCurveTo(-3, 25, 2, 16, 1, 7);
+      gCtx.closePath();
+      gCtx.fill();
+      gCtx.stroke();
+
+      // Delicate pink inner wing vein loops
+      gCtx.strokeStyle = "rgba(220, 132, 174, 0.65)";
+      gCtx.lineWidth = 0.9;
+      gCtx.beginPath();
+      gCtx.ellipse(-9, 2, 6, 2.5, -0.2, 0, Math.PI * 2);
+      gCtx.stroke();
+
+      // Helper to draw the signature cream-white 5-petal daisy flowers on Lumi's wings
+      const drawWingDaisy = (fx, fy, petalR) => {
+        gCtx.fillStyle = "#fcf8f2";
+        for (let k = 0; k < 5; k++) {
+          const a = (k * 2 * Math.PI) / 5;
+          gCtx.beginPath();
+          gCtx.arc(
+            fx + Math.cos(a) * petalR * 1.15,
+            fy + Math.sin(a) * petalR * 1.15,
+            petalR,
+            0,
+            Math.PI * 2
+          );
+          gCtx.fill();
+        }
+        gCtx.fillStyle = "#f2cf7e";
+        gCtx.beginPath();
+        gCtx.arc(fx, fy, petalR * 0.75, 0, Math.PI * 2);
+        gCtx.fill();
+      };
+
+      drawWingDaisy(-15, 0.5, 1.5);
+      drawWingDaisy(-7.5, 15.5, 1.35);
+      gCtx.restore();
+
+      // 2. Mini Red, White & Black Sportbike Wheels
+      const drawSportWheel = (cx, cy, r) => {
+        gCtx.save();
+        gCtx.translate(cx, cy);
+        // Tire
+        gCtx.fillStyle = "#232026";
+        gCtx.beginPath();
+        gCtx.arc(0, 0, r, 0, Math.PI * 2);
+        gCtx.fill();
+
+        // Thin white tire rim pinstripe
+        gCtx.strokeStyle = "rgba(255, 255, 255, 0.55)";
+        gCtx.lineWidth = 0.8;
+        gCtx.beginPath();
+        gCtx.arc(0, 0, r * 0.76, 0, Math.PI * 2);
+        gCtx.stroke();
+
+        // Metallic silver inner hub
+        gCtx.fillStyle = "#d5d3da";
+        gCtx.beginPath();
+        gCtx.arc(0, 0, r * 0.56, 0, Math.PI * 2);
+        gCtx.fill();
+
+        // Spinning spokes
+        gCtx.rotate(wheelAngle);
+        gCtx.strokeStyle = "#4d4854";
+        gCtx.lineWidth = 1.1;
+        for (let s = 0; s < 3; s++) {
+          const ang = (s * Math.PI) / 3;
+          gCtx.beginPath();
+          gCtx.moveTo(Math.cos(ang) * -r * 0.52, Math.sin(ang) * -r * 0.52);
+          gCtx.lineTo(Math.cos(ang) * r * 0.52, Math.sin(ang) * r * 0.52);
+          gCtx.stroke();
+        }
+        gCtx.restore();
+      };
+
+      drawSportWheel(25, 73.5, 7.6);
+      drawSportWheel(64, 73.5, 7.6);
+
+      // Black sportbike inner frame & swingarm
+      gCtx.fillStyle = "#221f26";
+      gCtx.beginPath();
+      gCtx.roundRect(24, 62, 39, 10, 3);
+      gCtx.fill();
+
+      // 3. Lumi's Brown Overalls, Cream-White Plush Arm/Leg & Boba Sling
+      // Brown pinafore overall torso
+      gCtx.fillStyle = "#7e583c";
+      gCtx.strokeStyle = "#5c3f29";
+      gCtx.lineWidth = 1.2;
+      gCtx.beginPath();
+      gCtx.roundRect(23, 47, 23, 19, 7);
+      gCtx.fill();
+      gCtx.stroke();
+
+      // Vertical plush seam details on overalls
+      gCtx.strokeStyle = "#5c3f29";
+      gCtx.lineWidth = 1;
+      gCtx.beginPath();
+      gCtx.moveTo(29, 60);
+      gCtx.lineTo(29, 65);
+      gCtx.moveTo(35, 60);
+      gCtx.lineTo(35, 65);
+      gCtx.stroke();
+
+      // Brown overall shoulder strap + round white chest button
+      gCtx.fillStyle = "#6e4b32";
+      gCtx.beginPath();
+      gCtx.moveTo(33, 47);
+      gCtx.lineTo(41, 47);
+      gCtx.lineTo(43, 54);
+      gCtx.lineTo(35, 54);
+      gCtx.closePath();
+      gCtx.fill();
+
+      gCtx.fillStyle = "#ffffff";
+      gCtx.strokeStyle = "#5c3f29";
+      gCtx.lineWidth = 1;
+      gCtx.beginPath();
+      gCtx.arc(39.5, 51.5, 1.8, 0, Math.PI * 2);
+      gCtx.fill();
+      gCtx.stroke();
+
+      // White chest sling cradling the pink-topped boba milk bottle
+      // Boba cup lower tan milk tea + pearls
+      gCtx.fillStyle = "#e4c29a";
+      gCtx.strokeStyle = "#b58d63";
+      gCtx.lineWidth = 1;
+      gCtx.beginPath();
+      gCtx.roundRect(45, 51, 8, 9, 2.5);
+      gCtx.fill();
+      gCtx.stroke();
+
+      // Tiny tapioca pearls inside boba cup
+      gCtx.fillStyle = "#4b382e";
+      gCtx.beginPath();
+      gCtx.arc(47.5, 58, 0.9, 0, Math.PI * 2);
+      gCtx.arc(50.5, 58.2, 0.9, 0, Math.PI * 2);
+      gCtx.fill();
+
+      // Boba white collar + pastel-pink dome lid + white straw top
+      gCtx.fillStyle = "#faf7f2";
+      gCtx.fillRect(45, 50.5, 8, 2.5);
+      gCtx.fillStyle = "#f6bfd7";
+      gCtx.beginPath();
+      gCtx.arc(49, 50.5, 4.1, Math.PI, 0);
+      gCtx.fill();
+      gCtx.fillStyle = "#faf7f2";
+      gCtx.beginPath();
+      gCtx.roundRect(48, 44.5, 2, 3, 1);
+      gCtx.fill();
+
+      // White fabric sling wrap holding the bottle
+      gCtx.fillStyle = "#faf7f2";
+      gCtx.strokeStyle = "#cfc6bc";
+      gCtx.lineWidth = 1.1;
+      gCtx.beginPath();
+      gCtx.moveTo(42, 54);
+      gCtx.quadraticCurveTo(49, 63, 55, 54);
+      gCtx.quadraticCurveTo(49, 60, 42, 54);
+      gCtx.fill();
+      gCtx.stroke();
+
+      // Chubby cream-white plush arm reaching toward handlebars
+      gCtx.fillStyle = "#faf7f2";
+      gCtx.strokeStyle = "#cfc6bc";
+      gCtx.lineWidth = 1.2;
+      gCtx.beginPath();
+      gCtx.roundRect(25, 50, 19, 8.5, 4.2);
+      gCtx.fill();
+      gCtx.stroke();
+
+      // 4. Red & White Mini Sportbike Front Fairing + Headlight
+      // Tinted black windscreen & side mirror stalk
+      gCtx.fillStyle = "#221f26";
+      gCtx.beginPath();
+      gCtx.moveTo(52, 55);
+      gCtx.lineTo(57, 46);
+      gCtx.lineTo(62, 55);
+      gCtx.closePath();
+      gCtx.fill();
+
+      gCtx.strokeStyle = "#221f26";
+      gCtx.lineWidth = 1.3;
+      gCtx.beginPath();
+      gCtx.moveTo(58, 50);
+      gCtx.lineTo(60, 44);
+      gCtx.stroke();
+      gCtx.fillStyle = "#221f26";
+      gCtx.beginPath();
+      gCtx.ellipse(60.5, 43.5, 1.5, 2.4, 0.2, 0, Math.PI * 2);
+      gCtx.fill();
+
+      // White lower side fairing panel with sporty black accent stripe
+      gCtx.fillStyle = "#f8f7fa";
+      gCtx.strokeStyle = "#d0cdd6";
+      gCtx.lineWidth = 1;
+      gCtx.beginPath();
+      gCtx.moveTo(41, 61);
+      gCtx.lineTo(59, 60);
+      gCtx.lineTo(61, 71);
+      gCtx.lineTo(43, 71);
+      gCtx.closePath();
+      gCtx.fill();
+      gCtx.stroke();
+
+      gCtx.fillStyle = "#26232b";
+      gCtx.beginPath();
+      gCtx.moveTo(48, 62);
+      gCtx.lineTo(54, 62);
+      gCtx.lineTo(51, 68);
+      gCtx.closePath();
+      gCtx.fill();
+
+      // Glossy crimson-red front cowl & front wheel fender
+      gCtx.fillStyle = "#c4252d";
+      gCtx.beginPath();
+      gCtx.moveTo(47, 56);
+      gCtx.quadraticCurveTo(60, 52, 71, 59);
+      gCtx.lineTo(68, 65);
+      gCtx.lineTo(49, 63);
+      gCtx.closePath();
+      gCtx.fill();
+
+      // Red front fender over front wheel
+      gCtx.beginPath();
+      gCtx.arc(64, 73.5, 8.6, Math.PI * 1.1, Math.PI * 1.75);
+      gCtx.lineWidth = 2.6;
+      gCtx.strokeStyle = "#c4252d";
+      gCtx.stroke();
+
+      // Glowing blue LED headlight on nose tip
+      gCtx.fillStyle = "#4d88ff";
+      gCtx.beginPath();
+      gCtx.ellipse(69.2, 60.2, 2.6, 1.4, 0.25, 0, Math.PI * 2);
+      gCtx.fill();
+      gCtx.fillStyle = "rgba(130, 185, 255, 0.55)";
+      gCtx.beginPath();
+      gCtx.arc(70, 60.5, 4.2, 0, Math.PI * 2);
+      gCtx.fill();
+
+      // Chubby cream-white plush leg & dark shoe sole resting on bike
+      gCtx.fillStyle = "#faf7f2";
+      gCtx.strokeStyle = "#cfc6bc";
+      gCtx.lineWidth = 1.2;
+      gCtx.beginPath();
+      gCtx.roundRect(30, 62, 12.5, 17, 5.5);
+      gCtx.fill();
+      gCtx.stroke();
+
+      gCtx.fillStyle = "#2d2522";
+      gCtx.beginPath();
+      gCtx.roundRect(29, 77.5, 14.5, 3.2, 1.6);
+      gCtx.fill();
+
+      // 5. Giant Brown Bunny-Bear Hood, Twin Ears & Twin Pastel-Pink Bows
+      // Two tall upright brown plush ears at crown
+      gCtx.fillStyle = "#9d704e";
+      gCtx.strokeStyle = "#7a5337";
+      gCtx.lineWidth = 1.2;
+      gCtx.beginPath();
+      gCtx.roundRect(25, 0.5, 7.5, 12, 3.8);
+      gCtx.roundRect(32.5, 0, 7.5, 12.5, 3.8);
+      gCtx.fill();
+      gCtx.stroke();
+
+      // Twin puffy pastel-pink ribbon bows side-by-side at ear base
+      const drawPinkBow = (bx, by) => {
+        gCtx.fillStyle = "#f8c7de";
+        gCtx.strokeStyle = "#df9ab9";
+        gCtx.lineWidth = 1;
+        gCtx.beginPath();
+        gCtx.ellipse(bx - 2.6, by, 2.8, 2.3, -0.2, 0, Math.PI * 2);
+        gCtx.ellipse(bx + 2.6, by, 2.8, 2.3, 0.2, 0, Math.PI * 2);
+        gCtx.fill();
+        gCtx.stroke();
+        gCtx.beginPath();
+        gCtx.arc(bx, by, 1.6, 0, Math.PI * 2);
+        gCtx.fill();
+      };
+      drawPinkBow(28.5, 9.5);
+      drawPinkBow(37.5, 9.5);
+
+      // Main big round caramel-brown hood
+      const hoodGrad = gCtx.createLinearGradient(12, 10, 48, 48);
+      hoodGrad.addColorStop(0, "#d7aa86");
+      hoodGrad.addColorStop(0.6, "#c49470");
+      hoodGrad.addColorStop(1, "#a47552");
+      gCtx.fillStyle = hoodGrad;
+      gCtx.strokeStyle = "#875d3e";
+      gCtx.lineWidth = 1.4;
+      gCtx.beginPath();
+      gCtx.arc(32, 29, 20.5, 0, Math.PI * 2);
+      gCtx.fill();
+      gCtx.stroke();
+
+      // Cute sewn cartoon face on the forehead of the brown hood!
+      // Hood eye (white outer rim + brown iris)
+      gCtx.save();
+      gCtx.translate(41, 13.5);
+      gCtx.rotate(0.45);
+      gCtx.fillStyle = "#ffffff";
+      gCtx.beginPath();
+      gCtx.ellipse(0, 0, 3.2, 2.1, 0, 0, Math.PI * 2);
+      gCtx.fill();
+      gCtx.fillStyle = "#6b4832";
+      gCtx.beginPath();
+      gCtx.ellipse(0.4, 0, 2.1, 1.4, 0, 0, Math.PI * 2);
+      gCtx.fill();
+      gCtx.restore();
+
+      // Hood pastel-pink cheek circle
+      gCtx.fillStyle = "#f5b5cf";
+      gCtx.beginPath();
+      gCtx.arc(39.5, 17.2, 1.9, 0, Math.PI * 2);
+      gCtx.fill();
+
+      // Hood cream-yellow muzzle patch & brown nose tip
+      gCtx.fillStyle = "#f5eab8";
+      gCtx.beginPath();
+      gCtx.ellipse(47.2, 16.5, 3.2, 2.2, 0.55, 0, Math.PI * 2);
+      gCtx.fill();
+      gCtx.fillStyle = "#6b4832";
+      gCtx.beginPath();
+      gCtx.arc(48.3, 15.6, 1.1, 0, Math.PI * 2);
+      gCtx.fill();
+
+      // 6. Cream-White Plush Face, Raised Hood Trim, Hair Curl & Heart-Shine Eye
+      // Cream-white chibi face opening (facing right)
+      gCtx.fillStyle = "#faf7f2";
+      gCtx.beginPath();
+      gCtx.ellipse(40.5, 31.2, 12.6, 14.5, -0.06, 0, Math.PI * 2);
+      gCtx.fill();
+
+      // Distinct raised plush brown piping rim around face opening
+      gCtx.strokeStyle = "#b07d58";
+      gCtx.lineWidth = 2.4;
+      gCtx.beginPath();
+      gCtx.ellipse(40.5, 31.2, 12.8, 14.7, -0.06, 0, Math.PI * 2);
+      gCtx.stroke();
+
+      // Cute plush forehead curl under the top rim
+      gCtx.fillStyle = "#faf7f2";
+      gCtx.strokeStyle = "#e0d8ce";
+      gCtx.lineWidth = 1;
+      gCtx.beginPath();
+      gCtx.arc(44.5, 20.5, 2.8, 0.1 * Math.PI, 1.35 * Math.PI);
+      gCtx.stroke();
+
+      // Large dark-brown eye with winged upper eyelash
+      const ex = 43.2;
+      const ey = 29.8;
+      gCtx.fillStyle = "#473226";
+      gCtx.beginPath();
+      gCtx.ellipse(ex, ey, 3.1, 3.4, 0, 0, Math.PI * 2);
+      gCtx.fill();
+
+      // Winged upper lash flicking backward
+      gCtx.strokeStyle = "#473226";
+      gCtx.lineWidth = 1.7;
+      gCtx.lineCap = "round";
+      gCtx.beginPath();
+      gCtx.moveTo(ex - 4.4, ey - 1.5);
+      gCtx.quadraticCurveTo(ex - 1.2, ey - 3.6, ex + 2.8, ey - 2.3);
+      gCtx.stroke();
+
+      // Tiny white heart catchlight inside the iris!
+      gCtx.fillStyle = "#ffffff";
+      gCtx.beginPath();
+      gCtx.arc(ex + 0.8, ey - 0.9, 0.85, 0, Math.PI * 2);
+      gCtx.arc(ex + 1.8, ey - 0.9, 0.85, 0, Math.PI * 2);
+      gCtx.lineTo(ex + 1.3, ey + 0.5);
+      gCtx.closePath();
+      gCtx.fill();
+
+      // Soft rosy cheek blush
+      gCtx.fillStyle = "rgba(242, 174, 203, 0.45)";
+      gCtx.beginPath();
+      gCtx.ellipse(41.8, 34.5, 3.1, 1.7, 0, 0, Math.PI * 2);
+      gCtx.fill();
+
+      // Pastel-pink oval nose & sweet curved smile
+      gCtx.fillStyle = "#f2aecb";
+      gCtx.beginPath();
+      gCtx.ellipse(50.8, 31.6, 1.8, 1.2, 0.1, 0, Math.PI * 2);
+      gCtx.fill();
+
+      gCtx.strokeStyle = "#473226";
+      gCtx.lineWidth = 1.45;
+      gCtx.beginPath();
+      gCtx.arc(49.2, 34.2, 2.6, 0.12 * Math.PI, 0.88 * Math.PI);
+      gCtx.stroke();
+
+      gCtx.restore();
+    }
+
+    function drawObstacle(ob) {
+      gCtx.save();
+      gCtx.translate(ob.x, ob.y);
+
+      if (ob.type === "boba") {
+        // Pastel taro bubble tea cup
+        gCtx.fillStyle = "#dfd0f2";
+        gCtx.strokeStyle = "#8d76b3";
+        gCtx.lineWidth = 1.5;
+        gCtx.beginPath();
+        gCtx.moveTo(5, 9);
+        gCtx.lineTo(23, 9);
+        gCtx.lineTo(20, 33);
+        gCtx.lineTo(8, 33);
+        gCtx.closePath();
+        gCtx.fill();
+        gCtx.stroke();
+
+        // Dome lid & straw
+        gCtx.fillStyle = "#fffcf9";
+        gCtx.beginPath();
+        gCtx.ellipse(14, 9, 10, 4, 0, 0, Math.PI * 2);
+        gCtx.fill();
+        gCtx.stroke();
+
+        gCtx.strokeStyle = "#c97a93";
+        gCtx.lineWidth = 3;
+        gCtx.beginPath();
+        gCtx.moveTo(15, 8);
+        gCtx.lineTo(19, 0);
+        gCtx.stroke();
+
+        // Tapioca pearls
+        gCtx.fillStyle = "#4f3e5c";
+        gCtx.beginPath();
+        gCtx.arc(11, 29, 2, 0, Math.PI * 2);
+        gCtx.arc(16, 30, 2, 0, Math.PI * 2);
+        gCtx.arc(14, 26, 2, 0, Math.PI * 2);
+        gCtx.fill();
+      } else if (ob.type === "gift") {
+        // Dusty pink gift box with gold ribbon
+        gCtx.fillStyle = "#ecc2cf";
+        gCtx.strokeStyle = "#b47287";
+        gCtx.lineWidth = 1.5;
+        gCtx.beginPath();
+        gCtx.roundRect(2, 7, 28, 23, 4);
+        gCtx.fill();
+        gCtx.stroke();
+
+        // Gold vertical ribbon & bow
+        gCtx.fillStyle = "#e3be68";
+        gCtx.fillRect(14, 7, 4, 23);
+        gCtx.beginPath();
+        gCtx.ellipse(12, 5, 4.5, 3, -0.3, 0, Math.PI * 2);
+        gCtx.ellipse(20, 5, 4.5, 3, 0.3, 0, Math.PI * 2);
+        gCtx.fill();
+      } else {
+        // Golden star obstacle
+        gCtx.fillStyle = "#f2cf7e";
+        gCtx.strokeStyle = "#c59849";
+        gCtx.lineWidth = 1.5;
+        const cx = 15;
+        const cy = 15;
+        gCtx.beginPath();
+        for (let i = 0; i < 5; i++) {
+          const outerA = -Math.PI / 2 + (i * 2 * Math.PI) / 5;
+          const innerA = outerA + Math.PI / 5;
+          gCtx.lineTo(cx + Math.cos(outerA) * 13, cy + Math.sin(outerA) * 13);
+          gCtx.lineTo(cx + Math.cos(innerA) * 6, cy + Math.sin(innerA) * 6);
+        }
+        gCtx.closePath();
+        gCtx.fill();
+        gCtx.stroke();
+      }
+
+      gCtx.restore();
+    }
+
+    function drawCollectible(col) {
+      const cy = col.y + Math.sin(col.bobPhase) * 4;
+      gCtx.save();
+      gCtx.translate(col.x, cy);
+
+      // Soft golden aura behind collectible
+      const glow = gCtx.createRadialGradient(0, 0, 2, 0, 0, 18);
+      glow.addColorStop(0, "rgba(255, 244, 204, 0.9)");
+      glow.addColorStop(1, "rgba(255, 244, 204, 0)");
+      gCtx.fillStyle = glow;
+      gCtx.beginPath();
+      gCtx.arc(0, 0, 18, 0, Math.PI * 2);
+      gCtx.fill();
+
+      if (col.type === "boba") {
+        // Mini floating milk tea
+        gCtx.fillStyle = "#e8c89b";
+        gCtx.beginPath();
+        gCtx.roundRect(-7, -7, 14, 17, 3);
+        gCtx.fill();
+        gCtx.strokeStyle = "#9c576d";
+        gCtx.lineWidth = 2;
+        gCtx.beginPath();
+        gCtx.moveTo(1, -7);
+        gCtx.lineTo(4, -13);
+        gCtx.stroke();
+      } else if (col.type === "bear") {
+        // Cute caramel plush bear face
+        gCtx.fillStyle = "#d9a97e";
+        gCtx.beginPath();
+        gCtx.arc(-7, -7, 4, 0, Math.PI * 2);
+        gCtx.arc(7, -7, 4, 0, Math.PI * 2);
+        gCtx.arc(0, 0, 9.5, 0, Math.PI * 2);
+        gCtx.fill();
+
+        gCtx.fillStyle = "#fff8ef";
+        gCtx.beginPath();
+        gCtx.ellipse(0, 2.5, 4.5, 3.2, 0, 0, Math.PI * 2);
+        gCtx.fill();
+
+        gCtx.fillStyle = "#483a56";
+        gCtx.beginPath();
+        gCtx.arc(-3.2, -1.5, 1.3, 0, Math.PI * 2);
+        gCtx.arc(3.2, -1.5, 1.3, 0, Math.PI * 2);
+        gCtx.arc(0, 1.3, 1.4, 0, Math.PI * 2);
+        gCtx.fill();
+      } else {
+        // Fluttering golden-lavender butterfly
+        const wingFlap = 0.65 + Math.abs(Math.sin(col.bobPhase * 1.8)) * 0.45;
+        gCtx.fillStyle = "#e7c169";
+        gCtx.beginPath();
+        gCtx.ellipse(-5 * wingFlap, -3, 6 * wingFlap, 4.5, -0.4, 0, Math.PI * 2);
+        gCtx.ellipse(5 * wingFlap, -3, 6 * wingFlap, 4.5, 0.4, 0, Math.PI * 2);
+        gCtx.fill();
+        gCtx.fillStyle = "#cbbbe8";
+        gCtx.beginPath();
+        gCtx.ellipse(-4 * wingFlap, 3, 4.5 * wingFlap, 3.5, 0.4, 0, Math.PI * 2);
+        gCtx.ellipse(4 * wingFlap, 3, 4.5 * wingFlap, 3.5, -0.4, 0, Math.PI * 2);
+        gCtx.fill();
+      }
+
+      gCtx.restore();
+    }
+
+    function drawGameScene() {
+      const w = game.logicalWidth || 640;
+      const h = game.logicalHeight || 280;
+      gCtx.clearRect(0, 0, w, h);
+
+      drawGameBackground(w, h);
+
+      for (const col of game.collectibles) {
+        drawCollectible(col);
+      }
+
+      for (const ob of game.obstacles) {
+        drawObstacle(ob);
+      }
+
+      drawLumiPlayer();
+
+      // Sparkles
+      for (const sp of game.sparkles) {
+        gCtx.save();
+        gCtx.globalAlpha = Math.max(0, sp.life);
+        gCtx.fillStyle = sp.color;
+        gCtx.beginPath();
+        gCtx.arc(sp.x, sp.y, sp.r, 0, Math.PI * 2);
+        gCtx.fill();
+        gCtx.restore();
+      }
+
+      // Floating "+15" score texts
+      gCtx.font = "700 14px Nunito, sans-serif";
+      gCtx.textAlign = "center";
+      for (const ft of game.floatingTexts) {
+        gCtx.save();
+        gCtx.globalAlpha = Math.max(0, ft.life);
+        gCtx.fillStyle = "#9c576d";
+        gCtx.fillText(ft.text, ft.x, ft.y);
+        gCtx.restore();
+      }
+    }
+
+    function gameLoop(now) {
+      if (!game.lastTime) game.lastTime = now;
+      const dt = Math.min((now - game.lastTime) / 1000, 0.05);
+      game.lastTime = now;
+
+      if (!document.hidden) {
+        updateGame(dt);
+        drawGameScene();
+      }
+
+      requestAnimationFrame(gameLoop);
+    }
+
+    /* ==========================================================================
+       DOWNLOADABLE BIRTHDAY CARD GENERATOR (FINAL MILESTONE WISHES PNG)
+       ========================================================================== */
+    function downloadBirthdayCard() {
+      const t = CONFIG.texts[state.lang];
+      const feedbackEl = document.getElementById("download-feedback");
+      const finalMilestone = CONFIG.milestones.find((m) => m.isFinal);
+
+      // Ensure the final milestone wishes have been unlocked before downloading
+      if (!finalMilestone || !state.unlockedIds.has(finalMilestone.id)) {
+        feedbackEl.textContent = t.downloadLockedHint;
+        document.getElementById("scene-game").scrollIntoView({ behavior: "smooth" });
+        return;
+      }
+
+      feedbackEl.textContent = t.downloadingText;
+
+      const cardCanvas = document.createElement("canvas");
+      const W = 1080;
+      const maxWidth = 840;
+      const lineHeight = 40;
+      const paragraphGap = 22;
+      const bodyParagraphs = finalMilestone.message[state.lang];
+
+      // Measure wrapped lines first so the card height fits every paragraph cleanly
+      const measureCtx = cardCanvas.getContext("2d");
+      measureCtx.font =
+        "400 26px 'Nunito', 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif";
+
+      const wrappedParagraphs = bodyParagraphs.map((para) => {
+        const words = para.split(" ");
+        const lines = [];
+        let line = "";
+        for (let n = 0; n < words.length; n++) {
+          const testLine = line + words[n] + " ";
+          if (measureCtx.measureText(testLine).width > maxWidth && n > 0) {
+            lines.push(line.trim());
+            line = words[n] + " ";
+          } else {
+            line = testLine;
+          }
+        }
+        if (line.trim()) lines.push(line.trim());
+        return lines;
+      });
+
+      const totalLines = wrappedParagraphs.reduce((sum, lines) => sum + lines.length, 0);
+      const textBlockHeight =
+        totalLines * lineHeight + (wrappedParagraphs.length - 1) * paragraphGap;
+
+      const startY = 390;
+      const footerSpace = 210;
+      const H = Math.max(1450, startY + textBlockHeight + footerSpace);
+
+      cardCanvas.width = W;
+      cardCanvas.height = H;
+      const ctx = cardCanvas.getContext("2d");
+
+      // Soft cream-lavender-blush card background
+      const bg = ctx.createLinearGradient(0, 0, W, H);
+      bg.addColorStop(0, "#fdf9f5");
+      bg.addColorStop(0.5, "#f7ebf1");
+      bg.addColorStop(1, "#eee6f8");
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, W, H);
+
+      // Subtle Brazilian warmth corner glows
+      const greenGlow = ctx.createRadialGradient(130, 130, 10, 130, 130, 360);
+      greenGlow.addColorStop(0, "rgba(110, 155, 123, 0.14)");
+      greenGlow.addColorStop(1, "rgba(110, 155, 123, 0)");
+      ctx.fillStyle = greenGlow;
+      ctx.fillRect(0, 0, W, H);
+
+      const goldGlow = ctx.createRadialGradient(W - 130, H - 130, 10, W - 130, H - 130, 380);
+      goldGlow.addColorStop(0, "rgba(229, 190, 83, 0.18)");
+      goldGlow.addColorStop(1, "rgba(229, 190, 83, 0)");
+      ctx.fillStyle = goldGlow;
+      ctx.fillRect(0, 0, W, H);
+
+      // Elegant double gold & lavender inner frame
+      ctx.strokeStyle = "rgba(197, 152, 73, 0.55)";
+      ctx.lineWidth = 3;
+      ctx.strokeRect(56, 56, W - 112, H - 112);
+
+      ctx.strokeStyle = "rgba(203, 187, 232, 0.65)";
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(72, 72, W - 144, H - 144);
+
+      // Date header
+      ctx.fillStyle = "#c59849";
+      ctx.font = "600 28px 'Cormorant Garamond', Georgia, serif";
+      ctx.textAlign = "center";
+      ctx.fillText(t.greetingDate.toUpperCase(), W / 2, 160);
+
+      // Main Title: Feliz aniversário, Mari!
+      ctx.fillStyle = "#3a3044";
+      ctx.font = "600 66px 'Cormorant Garamond', Georgia, serif";
+      ctx.fillText(`${t.greetingPrefix}${CONFIG.recipientName}!`, W / 2, 238);
+
+      // Subtitle from the final letter
+      ctx.fillStyle = "#9c576d";
+      ctx.font = "italic 500 30px 'Cormorant Garamond', Georgia, serif";
+      ctx.fillText(t.finalLetterHeading, W / 2, 286);
+
+      // Ornament line
+      ctx.strokeStyle = "#c59849";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(W / 2 - 140, 326);
+      ctx.lineTo(W / 2 - 24, 326);
+      ctx.moveTo(W / 2 + 24, 326);
+      ctx.lineTo(W / 2 + 140, 326);
+      ctx.stroke();
+
+      ctx.fillStyle = "#c59849";
+      ctx.font = "24px serif";
+      ctx.fillText("✦", W / 2, 334);
+
+      // Draw all 7 paragraphs of the final milestone wishes
+      ctx.font =
+        "400 26px 'Nunito', 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif";
+      ctx.fillStyle = "#3a3044";
+      ctx.textAlign = "left";
+      const leftX = (W - maxWidth) / 2;
+      let y = startY;
+
+      for (const lines of wrappedParagraphs) {
+        for (const line of lines) {
+          ctx.fillText(line, leftX, y);
+          y += lineHeight;
+        }
+        y += paragraphGap;
+      }
+
+      // Signature at bottom
+      const sigY = H - 112;
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#9c576d";
+      ctx.font = "700 56px 'Dancing Script', cursive";
+      ctx.fillText(t.signature, W / 2, sigY);
+
+      // Trigger PNG download
+      const link = document.createElement("a");
+      link.download = `Feliz-Aniversario-${CONFIG.recipientName}-Wishes.png`;
+      link.href = cardCanvas.toDataURL("image/png");
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+
+      feedbackEl.textContent = t.downloadedText;
+    }
+
+    /* ==========================================================================
+       EVENT LISTENERS & SCENE INTERACTIONS
+       ========================================================================== */
+    function initEvents() {
+      // Language toggle
+      document.getElementById("btn-lang-en").addEventListener("click", () => {
+        state.lang = "en";
+        renderLanguage();
+      });
+
+      document.getElementById("btn-lang-pt").addEventListener("click", () => {
+        state.lang = "pt";
+        renderLanguage();
+      });
+
+      // Music toggle
+      document.getElementById("btn-music-toggle").addEventListener("click", toggleMusic);
+
+      // Scene 1: Open Gift button
+      document.getElementById("btn-open-gift").addEventListener("click", () => {
+        if (!state.isOpened) {
+          state.isOpened = true;
+          spawnCelebration(true);
+
+          const openingScene = document.getElementById("scene-opening");
+          const storyContainer = document.getElementById("story-container");
+
+          openingScene.classList.add("is-opened");
+          storyContainer.classList.remove("is-hidden");
+
+          // Resize game canvas now that storyContainer is visible
+          resizeGameCanvas();
+          drawGameScene();
+
+          // Smoothly reveal each section & scroll gently to the greeting
+          const sections = document.querySelectorAll(".card-section");
+          sections.forEach((sec, idx) => {
+            setTimeout(() => {
+              sec.classList.add("is-visible");
+            }, 140 + idx * 160);
+          });
+
+          setTimeout(() => {
+            document.getElementById("scene-greeting").scrollIntoView({ behavior: "smooth" });
+          }, 260);
+        } else {
+          spawnCelebration(false);
+          document.getElementById("scene-greeting").scrollIntoView({ behavior: "smooth" });
+        }
+      });
+
+      // Scene 3: Game controls (Canvas tap + overlay button + Keyboard)
+      gameCanvas.addEventListener("pointerdown", (e) => {
+        e.preventDefault();
+        jumpPlayer();
+      });
+
+      document.getElementById("btn-game-action").addEventListener("click", (e) => {
+        e.stopPropagation();
+        if (performance.now() < game.pauseCooldownUntil) return;
+        if (game.status === "paused") {
+          resumeGame();
+        } else {
+          startGame();
+        }
+      });
+
+      document.getElementById("btn-game-read-letter").addEventListener("click", (e) => {
+        e.stopPropagation();
+        const target = document.getElementById("final-surprise-container");
+        if (target) {
+          target.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      });
+
+      window.addEventListener("keydown", (e) => {
+        if (e.code === "Space" || e.code === "ArrowUp") {
+          // Only hijack space/up if the gift is opened and user isn't typing in a field
+          if (state.isOpened && document.activeElement.tagName !== "INPUT") {
+            e.preventDefault();
+            jumpPlayer();
+          }
+        }
+      });
+
+      // Auto-pause game when tab/app is hidden
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden && game.status === "playing") {
+          game.status = "paused";
+          updateGameOverlayText();
+        } else if (!document.hidden) {
+          game.lastTime = performance.now();
+        }
+      });
+
+      // Scene 4: Blow out birthday candle
+      const candleStage = document.getElementById("candle-stage");
+      const blowOutCandle = () => {
+        if (state.candleBlown) return;
+        state.candleBlown = true;
+        candleStage.classList.add("is-blown");
+        document.getElementById("wish-granted-box").classList.add("is-shown");
+        spawnCelebration(false);
+        renderLanguage();
+      };
+
+      candleStage.addEventListener("click", blowOutCandle);
+      candleStage.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          blowOutCandle();
+        }
+      });
+
+      document.getElementById("btn-relight").addEventListener("click", () => {
+        state.candleBlown = false;
+        candleStage.classList.remove("is-blown");
+        document.getElementById("wish-granted-box").classList.remove("is-shown");
+        renderLanguage();
+      });
+
+      // Scene 5: Signature Easter Egg
+      document.getElementById("btn-signature").addEventListener("click", () => {
+        state.easterEggRevealed = !state.easterEggRevealed;
+        const psBox = document.getElementById("easter-egg-ps");
+        const sigBtn = document.getElementById("btn-signature");
+        psBox.classList.toggle("is-revealed", state.easterEggRevealed);
+        sigBtn.setAttribute("aria-expanded", String(state.easterEggRevealed));
+        if (state.easterEggRevealed) {
+          spawnCelebration(false);
+        }
+      });
+
+      // Scene 5: Download Birthday Wish button
+      document.getElementById("btn-download-card").addEventListener("click", downloadBirthdayCard);
+
+      // Scene 5: Replay the game button
+      document.getElementById("btn-replay-game").addEventListener("click", () => {
+        document.getElementById("scene-game").scrollIntoView({ behavior: "smooth" });
+        setTimeout(() => {
+          startGame();
+        }, 450);
+      });
+
+      // Scene 5: Read again button
+      document.getElementById("btn-read-again").addEventListener("click", () => {
+        document.getElementById("scene-greeting").scrollIntoView({ behavior: "smooth" });
+      });
+
+      // Responsive resize
+      window.addEventListener("resize", () => {
+        resizeOverlayCanvases();
+        resizeGameCanvas();
+      });
+    }
+
+    /* ==========================================================================
+       BOOTSTRAP APPLICATION
+       ========================================================================== */
+    applyConfigColors();
+    loadMascotImage();
+    resizeOverlayCanvases();
+    initAmbientParticles();
+    renderLanguage();
+    initEvents();
+
+    requestAnimationFrame(renderAmbientAndCelebration);
+    requestAnimationFrame(gameLoop);
+  </script>
+</body>
+</html>
